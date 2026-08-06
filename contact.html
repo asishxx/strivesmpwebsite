@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Contact | Strive SMP</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/contact.css"> 
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+    <div id="particles-js"></div>
+
+<!-- Background -->
+
+<video autoplay muted loop playsinline id="bg-video">
+
+    <source src="assets/video.mp4" type="video/mp4">
+
+</video>
+
+<div class="video-overlay"></div>
+
+<!-- Navigation -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        STRIVE <span>SMP</span>
+
+    </div>
+
+    <ul class="nav-links">
+
+        <li><a href="index.html">Home</a></li>
+
+        <li><a href="store.html">Store</a></li>
+
+        <li><a href="rules.html">Rules</a></li>
+
+        <li><a href="staff.html">Staff</a></li>
+
+        <li><a href="vote.html">Vote</a></li>
+
+        <li><a href="news.html">News</a></li>
+
+        <li><a href="contact.html">Contact</a></li>
+        
+        <li><a href="players.html">Players</a></li>
+</a>
+
+    </ul>
+
+    <div class="menu-toggle">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+
+</nav>
+
+<!-- Hero -->
+
+<section class="contact-hero">
+
+    <div class="contact-content">
+
+        <span class="badge">
+
+            💬 CONTACT US
+
+        </span>
+
+        <h1>
+
+            Need Help?
+            <span>We're Here!</span>
+
+        </h1>
+
+        <p>
+
+            Contact the Strive SMP staff anytime.
+            We'll respond as quickly as possible.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- Contact Cards -->
+
+<section class="contact-section">
+
+    <div class="section-title">
+
+        <span>GET IN TOUCH</span>
+
+        <h2>Contact Information</h2>
+
+        <p>
+
+            Choose the best way to reach our team.
+
+        </p>
+
+    </div>
+
+    <div class="contact-grid">
+
+        <div class="contact-card">
+
+            <i class="fa-brands fa-discord"></i>
+
+            <h3>Discord</h3>
+
+            <p>
+
+                Join our Discord community for support.
+
+            </p>
+
+            <a href="#">Join Discord</a>
+
+        </div>
+
+        <div class="contact-card">
+
+            <i class="fa-solid fa-envelope"></i>
+
+            <h3>Email</h3>
+
+            <p>
+
+                support@strivesmp.xyz
+
+            </p>
+
+            <a href="#">Send Email</a>
+
+        </div>
+
+        <div class="contact-card">
+
+            <i class="fa-solid fa-server"></i>
+
+            <h3>Server IP</h3>
+
+            <p>
+
+                keep-ii.gl.joinmc.link
+
+            </p>
+
+            <button id="copy-ip">
+
+                Copy IP
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Contact Form -->
+
+<section class="contact-form-section">
+
+    <div class="section-title">
+
+        <span>MESSAGE US</span>
+
+        <h2>Send a Message</h2>
+
+    </div>
+
+    <form class="contact-form" id="contactForm">
+
+    <input
+        type="text"
+        id="name"
+        placeholder="Your Name"
+        required>
+
+    <input
+        type="email"
+        id="email"
+        placeholder="Your Email"
+        required>
+
+    <input
+        type="text"
+        id="minecraft_username"
+        placeholder="Minecraft Username">
+
+    <input
+        type="text"
+        id="subject"
+        placeholder="Subject"
+        required>
+
+    <textarea
+        id="message"
+        rows="7"
+        placeholder="Your Message"
+        required></textarea>
+
+    <button type="submit">
+
+        <i class="fa-solid fa-paper-plane"></i>
+
+        Send Message
+
+    </button>
+
+</form>
+<p id="contactStatus"></p>
+
+</section>
+<!--==================================
+        FOOTER
+===================================-->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- Brand -->
+
+        <div class="footer-column">
+
+            <h2>
+
+                STRIVE <span>SMP</span>
+
+            </h2>
+
+            <p>
+
+                A premium Minecraft Survival Multiplayer
+                experience featuring custom gameplay,
+                events, economy, and an amazing community.
+
+            </p>
+
+        </div>
+
+        <!-- Quick Links -->
+
+        <div class="footer-column">
+
+            <h3>
+
+                Quick Links
+
+            </h3>
+
+            <ul>
+
+                <li><a href="index.html">Home</a></li>
+
+                <li><a href="store.html">Store</a></li>
+
+                <li><a href="rules.html">Rules</a></li>
+
+                <li><a href="staff.html">Staff</a></li>
+
+                <li><a href="vote.html">Vote</a></li>
+
+                <li><a href="news.html">News</a></li>
+
+            </ul>
+
+        </div>
+
+        <!-- Server -->
+
+        <div class="footer-column">
+
+            <h3>
+
+                Server
+
+            </h3>
+
+            <p>
+
+                IP
+
+            </p>
+
+            <strong>
+
+                keep-ii.gl.joinmc.link
+
+            </strong>
+
+            <br><br>
+
+            <button id="footer-copy-ip">
+
+                Copy IP
+
+            </button>
+
+        </div>
+
+        <!-- Social -->
+
+        <div class="footer-column">
+
+            <h3>
+
+                Community
+
+            </h3>
+
+            <div class="social-icons">
+
+                <a href="#">
+
+                    <i class="fab fa-discord"></i>
+
+                </a>
+
+                <a href="#">
+
+                    <i class="fab fa-youtube"></i>
+
+                </a>
+
+                <a href="#">
+
+                    <i class="fab fa-instagram"></i>
+
+                </a>
+
+                <a href="#">
+
+                    <i class="fab fa-github"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        © 2026 Strive SMP • All Rights Reserved
+
+    </div>
+
+</footer>
+
+<script src="admin/js/contact.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+<script src="particles.js"></script>
+
+</body>
+
+</html>

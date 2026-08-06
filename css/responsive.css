@@ -1,0 +1,348 @@
+/*=====================================================
+    STRIVE SMP
+    RESPONSIVE.CSS
+    Global Responsive Layout
+======================================================*/
+
+/*==================================
+    LARGE LAPTOPS
+==================================*/
+
+@media (max-width:1400px){
+
+    .hero-content h1,
+    .store-content h1,
+    .rules-content h1,
+    .staff-content h1,
+    .vote-content h1,
+    .contact-content h1,
+    .news-content h1{
+
+        font-size:64px;
+
+    }
+
+}
+
+/*==================================
+    TABLETS
+==================================*/
+
+@media (max-width:1024px){
+
+    section{
+
+        padding:90px 6%;
+
+    }
+
+    .hero{
+
+        flex-direction:column;
+
+        text-align:center;
+
+        gap:60px;
+
+        padding-top:120px;
+
+    }
+
+    .hero-content{
+
+        max-width:100%;
+
+    }
+
+    .hero-content h1{
+
+        font-size:56px;
+
+    }
+
+    .hero-image{
+
+        min-width:auto;
+
+    }
+
+    .hero-image img{
+
+        max-width:420px;
+
+    }
+
+    .feature-grid,
+    .gallery-grid,
+    .rank-grid,
+    .store-grid,
+    .rules-grid,
+    .staff-grid,
+    .vote-grid,
+    .reward-grid,
+    .contact-grid,
+    .news-grid,
+    .stats-grid,
+    .status-grid,
+    .payment-grid,
+    .info-grid{
+
+        grid-template-columns:
+        repeat(auto-fit,minmax(280px,1fr));
+
+    }
+
+}
+
+/*==================================
+    MOBILE
+==================================*/
+
+@media (max-width:768px){
+
+    html{
+
+        font-size:15px;
+
+    }
+
+    section{
+
+        padding:80px 24px;
+
+    }
+
+    .hero{
+
+        min-height:auto;
+
+        padding-top:120px;
+
+        padding-bottom:80px;
+
+    }
+
+    .hero-content h1,
+    .store-content h1,
+    .rules-content h1,
+    .staff-content h1,
+    .vote-content h1,
+    .contact-content h1,
+    .news-content h1{
+
+        font-size:42px;
+
+        line-height:1.2;
+
+    }
+
+    .hero-content p,
+    .store-content p,
+    .rules-content p,
+    .staff-content p,
+    .vote-content p,
+    .contact-content p{
+
+        font-size:17px;
+
+    }
+
+    .hero-buttons{
+
+        flex-direction:column;
+
+        width:100%;
+
+    }
+
+    .hero-buttons a,
+    .hero-buttons button{
+
+        width:100%;
+
+        justify-content:center;
+
+    }
+
+    .hero-image img{
+
+        width:100%;
+
+        max-width:320px;
+
+    }
+
+    .server-ip-box{
+
+        flex-direction:column;
+
+    }
+
+    .server-ip-box input{
+
+        width:100%;
+
+    }
+
+    .server-ip-box button{
+
+        width:100%;
+
+    }
+
+    .status-top{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+    .news-card{
+
+        flex-direction:column;
+
+        text-align:center;
+
+    }
+
+    .leaderboard-row{
+
+        flex-direction:column;
+
+        gap:10px;
+
+        text-align:center;
+
+    }
+
+    .footer{
+
+        text-align:center;
+
+    }
+
+    .footer-social{
+
+        justify-content:center;
+
+    }
+
+}
+
+/*==================================
+    SMALL PHONES
+==================================*/
+
+@media (max-width:480px){
+
+    section{
+
+        padding:70px 20px;
+
+    }
+
+    .hero-content h1,
+    .store-content h1,
+    .rules-content h1,
+    .staff-content h1,
+    .vote-content h1,
+    .contact-content h1,
+    .news-content h1{
+
+        font-size:34px;
+
+    }
+
+    .section-title h2{
+
+        font-size:30px;
+
+    }
+
+    .feature-card,
+    .rule-card,
+    .staff-card,
+    .store-card,
+    .rank-card,
+    .vote-card,
+    .reward-card,
+    .contact-card,
+    .news-post{
+
+        padding:28px 22px;
+
+    }
+
+    .hero-image img{
+
+        max-width:260px;
+
+    }
+
+    .footer-logo{
+
+        font-size:28px;
+
+    }
+
+    .footer-column h3{
+
+        font-size:20px;
+
+    }
+
+    #backToTop{
+
+        width:50px;
+
+        height:50px;
+
+        right:20px;
+
+        bottom:20px;
+
+    }
+
+}
+
+/*==================================
+    EXTRA SMALL DEVICES
+==================================*/
+
+@media (max-width:360px){
+
+    html{
+
+        font-size:14px;
+
+    }
+
+    .hero-content h1{
+
+        font-size:30px;
+
+    }
+
+    .hero-buttons{
+
+        gap:12px;
+
+    }
+
+    .feature-grid,
+    .gallery-grid,
+    .rank-grid,
+    .store-grid,
+    .rules-grid,
+    .staff-grid,
+    .vote-grid,
+    .reward-grid,
+    .contact-grid,
+    .news-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}

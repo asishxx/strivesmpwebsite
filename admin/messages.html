@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Messages | Strive SMP Admin</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- ==========================
+        SIDEBAR
+========================== -->
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <h2>STRIVE <span>SMP</span></h2>
+
+    </div>
+
+    <ul>
+
+        <li>
+
+            <a href="dashboard.html">
+
+                <i class="fa-solid fa-house"></i>
+
+                Dashboard
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="players.html">
+
+                <i class="fa-solid fa-users"></i>
+
+                Players
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="staff.html">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                Staff
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="announcements.html">
+
+                <i class="fa-solid fa-bullhorn"></i>
+
+                Announcements
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="store.html">
+
+                <i class="fa-solid fa-store"></i>
+
+                Store
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="vote.html">
+
+                <i class="fa-solid fa-check-to-slot"></i>
+
+                Vote Sites
+
+            </a>
+
+        </li>
+
+        <li class="active">
+
+            <a href="messages.html">
+
+                <i class="fa-solid fa-envelope"></i>
+
+                Messages
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="settings.html">
+
+                <i class="fa-solid fa-gear"></i>
+
+                Settings
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="login.html">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </a>
+
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- ==========================
+        MAIN
+========================== -->
+
+<div class="main">
+
+<div class="topbar">
+
+<h1>
+
+📨 Contact Messages
+
+</h1>
+
+<div class="admin-user">
+
+<i class="fa-solid fa-user"></i>
+
+Administrator
+
+</div>
+
+</div>
+
+<!-- Statistics -->
+
+<div class="cards">
+
+<div class="card">
+
+<h2 id="totalMessages">0</h2>
+
+<p>Total Messages</p>
+
+</div>
+
+<div class="card">
+
+<h2 id="unreadMessages">0</h2>
+
+<p>Unread</p>
+
+</div>
+
+<div class="card">
+
+<h2 id="importantMessages">0</h2>
+
+<p>Important</p>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="page-actions">
+
+<input
+
+type="text"
+
+id="search"
+
+placeholder="Search by name, email or subject...">
+
+</div>
+
+<table id="messagesTable">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Email</th>
+
+<th>Subject</th>
+
+<th>Status</th>
+
+<th>Important</th>
+
+<th>Date</th>
+
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+<!-- ==========================
+        VIEW MESSAGE MODAL
+========================== -->
+
+<div id="messageModal" class="modal">
+
+    <div class="modal-content message-modal">
+
+        <div class="modal-header">
+
+            <h2>
+
+                <i class="fa-solid fa-envelope-open-text"></i>
+
+                View Message
+
+            </h2>
+
+            <span
+                class="close"
+                onclick="closeModal()">
+
+                &times;
+
+            </span>
+
+        </div>
+
+        <div class="modal-body">
+
+            <div class="info-row">
+
+                <strong>Name</strong>
+
+                <span id="modalName"></span>
+
+            </div>
+
+            <div class="info-row">
+
+                <strong>Email</strong>
+
+                <span id="modalEmail"></span>
+
+            </div>
+
+            <div class="info-row">
+
+                <strong>Minecraft</strong>
+
+                <span id="modalMinecraft"></span>
+
+            </div>
+
+            <div class="info-row">
+
+                <strong>Subject</strong>
+
+                <span id="modalSubject"></span>
+
+            </div>
+
+            <div class="info-row">
+
+                <strong>Status</strong>
+
+                <span id="modalStatus"></span>
+
+            </div>
+
+            <div class="info-row">
+
+                <strong>Important</strong>
+
+                <span id="modalImportant"></span>
+
+            </div>
+
+            <div class="message-box">
+
+                <h3>
+
+                    Message
+
+                </h3>
+
+                <div id="modalMessage">
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+            <button
+
+                id="markReadBtn"
+
+                onclick="markAsRead()">
+
+                <i class="fa-solid fa-check"></i>
+
+                Mark as Read
+
+            </button>
+
+            <button
+
+                id="importantBtn"
+
+                onclick="toggleImportant()">
+
+                <i class="fa-solid fa-star"></i>
+
+                Toggle Important
+
+            </button>
+
+            <button
+
+                class="danger"
+
+                onclick="deleteMessage(currentMessage.id)">
+
+                <i class="fa-solid fa-trash"></i>
+
+                Delete
+
+            </button>
+
+            <button
+
+                onclick="closeModal()">
+
+                Close
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<script src="js/messages.js"></script>
+
+</body>
+
+</html>

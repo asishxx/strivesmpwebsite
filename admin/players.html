@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Players | Strive SMP Admin</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- ==========================
+        SIDEBAR
+========================== -->
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <h2>STRIVE <span>SMP</span></h2>
+
+    </div>
+
+    <ul>
+
+        <li>
+
+            <a href="dashboard.html">
+
+                <i class="fa-solid fa-house"></i>
+
+                Dashboard
+
+            </a>
+
+        </li>
+
+        <li class="active">
+
+            <a href="players.html">
+
+                <i class="fa-solid fa-users"></i>
+
+                Players
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="staff.html">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                Staff
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="announcements.html">
+
+                <i class="fa-solid fa-bullhorn"></i>
+
+                Announcements
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="store.html">
+
+                <i class="fa-solid fa-store"></i>
+
+                Store
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="vote.html">
+
+                <i class="fa-solid fa-check-to-slot"></i>
+
+                Vote Sites
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="messages.html">
+
+                <i class="fa-solid fa-envelope"></i>
+
+                Messages
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="settings.html">
+
+                <i class="fa-solid fa-gear"></i>
+
+                Settings
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="login.html">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </a>
+
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- ==========================
+        MAIN CONTENT
+========================== -->
+
+<div class="main">
+
+    <div class="topbar">
+
+        <h1>
+
+            👥 Players Management
+
+        </h1>
+
+        <div class="admin-user">
+
+            <i class="fa-solid fa-user"></i>
+
+            Admin
+
+        </div>
+
+    </div>
+
+    <!-- Search -->
+
+    <div class="page-actions">
+
+        <input
+
+            type="text"
+
+            id="search"
+
+            placeholder="Search players..."
+
+        >
+
+        <button onclick="showAddForm()">
+
+            <i class="fa-solid fa-user-plus"></i>
+
+            Add Player
+
+        </button>
+
+    </div>
+
+    <!-- Players Table -->
+
+    <table id="playersTable">
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Avatar</th>
+
+                <th>Username</th>
+
+                <th>Rank</th>
+
+                <th>Kills</th>
+
+                <th>Deaths</th>
+
+                <th>Playtime</th>
+
+                <th>Order</th>
+
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<!-- ==========================
+        PLAYER MODAL
+========================== -->
+
+<div id="playerModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2 id="modalTitle">
+
+                Add Player
+
+            </h2>
+
+            <span class="close" onclick="closeModal()">
+
+                &times;
+
+            </span>
+
+        </div>
+
+        <form id="playerForm">
+
+            <input
+                type="hidden"
+                id="playerId">
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Username"
+                required>
+
+            <input
+                type="number"
+                id="kills"
+                placeholder="Kills">
+
+            <input
+                type="number"
+                id="deaths"
+                placeholder="Deaths">
+
+            <input
+                type="number"
+                id="playtime"
+                placeholder="Playtime">
+
+            <input
+                type="text"
+                id="rank"
+                placeholder="Rank">
+
+            <input
+                type="text"
+                id="avatar"
+                placeholder="Avatar URL">
+
+            <textarea
+                id="description"
+                rows="4"
+                placeholder="Player Description"></textarea>
+
+            <input
+                type="text"
+                id="namemc"
+                placeholder="NameMC Profile URL">
+
+            <input
+                type="number"
+                id="display_order"
+                placeholder="Display Order">
+
+            <button type="submit">
+
+                <i class="fa-solid fa-floppy-disk"></i>
+
+                Save Player
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="js/players.js"></script>
+
+</body>
+
+</html>

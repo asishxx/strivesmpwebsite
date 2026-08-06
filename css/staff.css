@@ -1,0 +1,711 @@
+/*=====================================================
+    STRIVE SMP
+    STAFF.CSS
+    PART 1
+    Staff Hero & Staff Cards
+======================================================*/
+
+/*==================================
+    STAFF HERO
+==================================*/
+
+.staff-hero{
+    min-height:80vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:120px 8%;
+}
+
+.staff-content{
+    max-width:850px;
+}
+
+.staff-content h1{
+    font-size:72px;
+    line-height:1.15;
+    margin:30px 0;
+    color:var(--white);
+}
+
+.staff-content h1 span{
+    color:var(--primary);
+    text-shadow:
+        0 0 25px rgba(34,255,102,.45),
+        0 0 50px rgba(34,255,102,.20);
+}
+
+.staff-content p{
+    font-size:20px;
+    line-height:1.8;
+    color:#d6d6d6;
+}
+
+/*==================================
+    STAFF SECTION
+==================================*/
+
+.staff-section{
+    padding:120px 8%;
+}
+
+.staff-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:35px;
+    margin-top:60px;
+}
+
+/*==================================
+    STAFF CARD
+==================================*/
+
+.staff-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    text-align:center;
+
+    padding:45px 35px;
+
+    border-radius:24px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    transition:.4s ease;
+
+}
+
+.staff-card:hover{
+
+    transform:
+        translateY(-15px)
+        scale(1.02);
+
+}
+
+/*==================================
+    TOP BORDER
+==================================*/
+
+.staff-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:4px;
+
+}
+
+/*==================================
+    OWNER
+==================================*/
+
+.owner::before{
+
+    background:#22ff66;
+
+}
+
+.owner:hover{
+
+    box-shadow:
+        0 20px 45px rgba(34,255,102,.28);
+
+}
+
+/*==================================
+    ADMIN
+==================================*/
+
+.admin::before{
+
+    background:#7d4dff;
+
+}
+
+.admin:hover{
+
+    box-shadow:
+        0 20px 45px rgba(125,77,255,.28);
+
+}
+
+/*==================================
+    MODERATOR
+==================================*/
+
+.moderator::before{
+
+    background:#00c8ff;
+
+}
+
+.moderator:hover{
+
+    box-shadow:
+        0 20px 45px rgba(0,200,255,.28);
+
+}
+
+/*==================================
+    DEVELOPER
+==================================*/
+
+.developer::before{
+
+    background:#ff9800;
+
+}
+
+.developer:hover{
+
+    box-shadow:
+        0 20px 45px rgba(255,152,0,.30);
+
+}
+
+/*==================================
+    HELPER
+==================================*/
+
+.helper::before{
+
+    background:#ff4081;
+
+}
+
+.helper:hover{
+
+    box-shadow:
+        0 20px 45px rgba(255,64,129,.28);
+
+}
+
+/*==================================
+    STAFF IMAGE
+==================================*/
+
+.staff-card img{
+
+    width:150px;
+    height:150px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:4px solid var(--primary);
+
+    margin:auto;
+    margin-bottom:25px;
+
+    transition:.35s ease;
+
+}
+
+.staff-card:hover img{
+
+    transform:scale(1.06);
+
+    box-shadow:
+        0 0 25px rgba(34,255,102,.35);
+
+}
+/*=====================================================
+    STRIVE SMP
+    STAFF.CSS
+    PART 2
+    Staff Details & Social Links
+======================================================*/
+
+/*==================================
+    NAME
+==================================*/
+
+.staff-card h3{
+
+    font-size:30px;
+
+    margin-bottom:12px;
+
+    color:#fff;
+
+    font-weight:700;
+
+}
+
+/*==================================
+    ROLE BADGE
+==================================*/
+
+.staff-card span{
+
+    display:inline-block;
+
+    margin-bottom:22px;
+
+    padding:8px 18px;
+
+    border-radius:30px;
+
+    background:rgba(34,255,102,.12);
+
+    border:1px solid rgba(34,255,102,.25);
+
+    color:var(--primary);
+
+    font-size:14px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+}
+
+/*==================================
+    DESCRIPTION
+==================================*/
+
+.staff-card p{
+
+    color:#d6d6d6;
+
+    line-height:1.8;
+
+    margin-bottom:28px;
+
+}
+
+/*==================================
+    SOCIAL LINKS
+==================================*/
+
+.staff-social{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:15px;
+
+}
+
+.staff-social a{
+
+    width:46px;
+
+    height:46px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border-radius:50%;
+
+    text-decoration:none;
+
+    color:#fff;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    transition:.35s ease;
+
+}
+
+.staff-social a:hover{
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    color:#000;
+
+    transform:
+        translateY(-5px)
+        scale(1.08);
+
+    box-shadow:
+        0 0 20px rgba(34,255,102,.35);
+
+}
+
+.staff-social i{
+
+    font-size:18px;
+
+}
+
+/*==================================
+    SHINE EFFECT
+==================================*/
+
+.staff-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-120%;
+
+    width:60%;
+
+    height:100%;
+
+    background:
+        linear-gradient(
+            120deg,
+            transparent,
+            rgba(255,255,255,.22),
+            transparent
+        );
+
+    transform:skewX(-25deg);
+
+    transition:.8s;
+
+}
+
+.staff-card:hover::after{
+
+    left:160%;
+
+}
+
+/*==================================
+    ONLINE INDICATOR
+==================================*/
+
+.staff-status{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    margin-top:8px;
+
+    margin-bottom:22px;
+
+    font-size:14px;
+
+    color:#bbbbbb;
+
+}
+
+.staff-status::before{
+
+    content:"";
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+    background:#22ff66;
+
+    box-shadow:0 0 12px #22ff66;
+
+}
+
+/*==================================
+    RESPONSIVE
+==================================*/
+
+@media(max-width:768px){
+
+    .staff-card{
+
+        padding:35px 25px;
+
+    }
+
+    .staff-card h3{
+
+        font-size:26px;
+
+    }
+
+    .staff-social{
+
+        gap:12px;
+
+    }
+
+    .staff-social a{
+
+        width:42px;
+
+        height:42px;
+
+    }
+
+}
+/*=====================================================
+    STRIVE SMP
+    STAFF.CSS
+    PART 3
+    Staff Statistics & Responsive
+======================================================*/
+
+/*==================================
+    STAFF STATS SECTION
+==================================*/
+
+.staff-stats{
+    padding:120px 8%;
+}
+
+/*==================================
+    STATS GRID
+==================================*/
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:30px;
+    margin-top:60px;
+}
+
+/*==================================
+    STAT CARD
+==================================*/
+
+.stat-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    text-align:center;
+
+    padding:40px 30px;
+
+    border-radius:22px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    transition:.35s ease;
+
+}
+
+.stat-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:4px;
+
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+}
+
+.stat-card:hover{
+
+    transform:
+        translateY(-10px);
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.40),
+        0 0 20px rgba(34,255,102,.20);
+
+}
+
+/*==================================
+    ICON
+==================================*/
+
+.stat-card i{
+
+    font-size:55px;
+
+    color:var(--primary);
+
+    margin-bottom:20px;
+
+    text-shadow:
+        0 0 20px rgba(34,255,102,.35);
+
+}
+
+/*==================================
+    NUMBER
+==================================*/
+
+.stat-card h1{
+
+    font-size:52px;
+
+    font-weight:800;
+
+    color:var(--primary);
+
+    margin-bottom:15px;
+
+    text-shadow:
+        0 0 18px rgba(34,255,102,.30);
+
+}
+
+/*==================================
+    LABEL
+==================================*/
+
+.stat-card p{
+
+    font-size:18px;
+
+    color:#d6d6d6;
+
+    line-height:1.8;
+
+}
+
+/*==================================
+    OPTIONAL PROGRESS BAR
+==================================*/
+
+.staff-progress{
+
+    width:100%;
+
+    height:8px;
+
+    margin-top:20px;
+
+    border-radius:50px;
+
+    overflow:hidden;
+
+    background:rgba(255,255,255,.08);
+
+}
+
+.staff-progress span{
+
+    display:block;
+
+    height:100%;
+
+    border-radius:50px;
+
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+}
+
+/*==================================
+    OPTIONAL SECTION DIVIDER
+==================================*/
+
+.staff-divider{
+
+    width:120px;
+
+    height:4px;
+
+    margin:70px auto;
+
+    border-radius:20px;
+
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+}
+
+/*==================================
+    RESPONSIVE
+==================================*/
+
+@media(max-width:900px){
+
+    .stats-grid{
+
+        grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .staff-stats{
+
+        padding:90px 25px;
+
+    }
+
+    .stat-card{
+
+        padding:35px 25px;
+
+    }
+
+    .stat-card h1{
+
+        font-size:42px;
+
+    }
+
+    .stat-card p{
+
+        font-size:16px;
+
+    }
+
+}
+
+@media(max-width:480px){
+
+    .stats-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}

@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Strive SMP | Premium Minecraft Survival</title>
+
+<meta
+name="description"
+content="Join Strive SMP - The Ultimate Minecraft Survival Multiplayer Experience">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/navbar.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/news.css">
+
+</head>
+
+<body>
+
+<div id="particles-js"></div>
+
+<!-- Loading -->
+
+<div id="loader">
+
+<div class="loader-box">
+
+<div class="cube"></div>
+
+<h2>Loading Strive SMP...</h2>
+
+</div>
+
+</div>
+
+<div id="cursor-glow"></div>
+
+<!-- Background Video -->
+
+<video
+autoplay
+muted
+loop
+playsinline
+id="bg-video">
+
+<source src="assets/video.mp4" type="video/mp4">
+
+</video>
+
+<div class="video-overlay"></div>
+
+<!-- ==========================
+NAVBAR
+========================== -->
+
+<nav>
+
+<div class="logo">
+
+<img
+class="server-logo"
+src="assets/images/logo.png.png"
+alt="Logo">
+
+<h2 class="server-name">
+
+STRIVE SMP
+
+</h2>
+
+</div>
+
+<ul>
+
+<li><a href="index.html">Home</a></li>
+
+<li><a href="#features">Features</a></li>
+
+<li><a href="#gallery">Gallery</a></li>
+
+<li><a href="players.html">Players</a></li>
+
+<li><a href="staff.html">Staff</a></li>
+
+<li><a href="news.html">News</a></li>
+
+<li><a href="contact.html">Contact</a></li>
+
+</ul>
+
+<div class="nav-buttons">
+
+<button
+class="store-btn"
+onclick="location.href='store.html'">
+
+Store
+
+</button>
+
+</div>
+
+</nav>
+
+<!-- ==========================
+HERO
+========================== -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1 class="glow-title">
+
+🌌 <span class="server-name" id="server-name">
+
+Strive SMP
+
+</span>
+
+</h1>
+
+<h2>
+
+A New Minecraft Survival Experience
+
+</h2>
+
+<p>
+
+Explore • Build • Survive • Trade • Create Your Legacy
+
+</p>
+
+<div class="server-box">
+
+<h3>
+
+🎮 Server IP
+
+</h3>
+
+<div class="ip-area">
+
+<span
+id="server-ip"
+class="server-ip">
+
+keep-ii.gl.joinmc.link
+
+</span>
+
+<button
+    id="copyIPButton"
+    class="copy-ip-btn"
+    onclick="copyIP()">
+
+    <i class="fa-solid fa-copy"></i>
+    <span>Copy IP</span>
+
+</button>
+
+</div>
+
+</div>
+
+<div class="hero-buttons">
+
+    <a
+    id="discord-link"
+    href="#"
+    class="btn-primary">
+        <i class="fa-brands fa-discord"></i>
+        Join Discord
+    </a>
+
+    <a href="rules.html" class="btn-secondary">
+        <i class="fa-solid fa-book"></i>
+        Server Rules
+    </a>
+
+</div>
+
+<div class="status">
+
+🟢 Server Online
+
+<br>
+
+👥 Players
+
+<span id="heroPlayers">
+
+Loading...
+
+</span>
+
+</div>
+
+</div>
+
+<div class="hero-image">
+
+<img
+    id="site-logo"
+    src="assets/images/logo.png.png"
+    alt="Strive SMP">
+
+</div>
+
+</section>
+
+<!-- ==========================
+FEATURE INTRO
+========================== -->
+
+<section class="intro">
+
+<h1>
+
+The Ultimate
+
+<span>Minecraft</span>
+
+Experience
+
+</h1>
+
+<p>
+
+Build...
+Explore...
+Fight Bosses...
+Create Kingdoms...
+Trade...
+Conquer the Economy...
+
+Everything inside one amazing SMP.
+
+</p>
+
+<div class="hero-buttons">
+
+<button
+class="join-btn"
+onclick="window.location.href='contact.html'">
+
+<i class="fa-solid fa-gamepad"></i>
+
+Join Now
+
+</button>
+
+<button id="copyBtn">
+
+<i class="fa-solid fa-copy"></i>
+
+Copy IP
+
+</button>
+
+<a
+class="discord-btn discord-link"
+href="#">
+
+<i class="fab fa-discord"></i>
+
+Join Discord
+
+</a>
+
+</div>
+
+</section>
+
+<!-- ==========================
+LIVE STATUS
+========================== -->
+
+<section class="server-status">
+
+<div class="section-title">
+
+<span>
+
+LIVE SERVER STATUS
+
+</span>
+
+<h2>
+
+Server Information
+
+
+</h2>
+
+</div>
+
+<div class="status-card">
+
+<div class="status-top">
+
+<div class="status-indicator">
+
+<span class="status-dot"></span>
+
+<h3 id="serverState">
+
+Checking...
+
+</h3>
+
+</div>
+
+<div class="version">
+
+Minecraft
+
+<strong id="serverVersion">
+
+Loading...
+
+</strong>
+
+</div>
+
+</div>
+
+<div class="status-grid">
+
+<div class="status-box">
+
+<i class="fa-solid fa-users"></i>
+
+<h3 id="onlinePlayers">
+
+0
+
+</h3>
+
+<p>
+
+Players Online
+
+</p>
+
+</div>
+
+<div class="status-box">
+
+<i class="fa-solid fa-wifi"></i>
+
+<h3 id="serverPing">
+
+--
+
+</h3>
+
+<p>
+
+Ping
+
+</p>
+
+</div>
+
+<div class="status-box">
+
+<i class="fa-solid fa-server"></i>
+
+<h3>
+
+24/7
+
+</h3>
+
+<p>
+
+Uptime
+
+</p>
+
+</div>
+
+</div>
+
+<div class="server-ip-box">
+
+<input
+
+type="text"
+
+id="serverIP"
+
+class="server-ip"
+
+value="Loading..."
+
+readonly>
+
+<button id="copyIPButton">
+
+<i class="fa-solid fa-copy"></i>
+
+Copy IP
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =====================================
+     FEATURES
+===================================== -->
+
+<section class="features" id="features">
+
+    <div class="section-title">
+
+        <span>WHY CHOOSE US</span>
+
+        <h2>Why Play on Strive SMP?</h2>
+
+        <p>
+
+            Experience custom survival,
+            economy,
+            quests,
+            land claims,
+            events,
+            and an amazing community.
+
+        </p>
+
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            <h3>Land Protection</h3>
+
+            <p>
+
+                Protect your builds from griefers.
+
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <i class="fa-solid fa-coins"></i>
+
+            <h3>Economy</h3>
+
+            <p>
+
+                Trade with players and build your wealth.
+
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <i class="fa-solid fa-house"></i>
+
+            <h3>Build</h3>
+
+            <p>
+
+                Build Your Beautiful Minecraft Builds and be the top in the Builder Contest
+
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <i class="fa-solid fa-users"></i>
+
+            <h3>Community</h3>
+
+            <p>
+
+                Friendly staff and active players.
+
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <i class="fa-solid fa-trophy"></i>
+
+            <h3>Ranks</h3>
+
+            <p>
+
+                Unlock exclusive ranks and perks.
+
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <i class="fa-solid fa-calendar"></i>
+
+            <h3>Weekly Events</h3>
+
+            <p>
+
+                Participate in tournaments and competitions.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+     GALLERY
+===================================== -->
+
+<section class="gallery" id="gallery">
+
+    <div class="section-title">
+
+        <span>EXPLORE</span>
+
+        <h2>Server Gallery</h2>
+
+    </div>
+
+    <div class="gallery-grid">
+
+        <div class="gallery-item">
+
+            <img src="assets/images/gallery/gallery1.png">
+
+        </div>
+
+        <div class="gallery-item">
+
+            <img src="assets/images/gallery/gallery2.png">
+
+        </div>
+
+        <div class="gallery-item">
+
+            <img src="assets/images/gallery/gallery3.png">
+
+        </div>
+
+        <div class="gallery-item">
+
+            <img src="assets/images/gallery/gallery4.png">
+
+        </div>
+
+        <div class="gallery-item">
+
+            <img src="assets/images/gallery/gallery5.png">
+
+        </div>
+
+        <div class="gallery-item">
+
+            <img src="assets/images/gallery/gallery6.png">
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+     NEWS
+===================================== -->
+
+<section class="news">
+
+<div class="section-title">
+
+<span>
+
+LATEST NEWS
+
+</span>
+
+<h2>
+
+Server Announcements
+
+</h2>
+
+</div>
+
+<div
+
+id="newsContainer"
+
+class="news-grid">
+
+</div>
+
+</section>
+
+<!-- =====================================
+     FAQ
+===================================== -->
+
+<section class="faq">
+
+<div class="section-title">
+
+<span>
+
+HELP CENTER
+
+</span>
+
+<h2>
+
+Frequently Asked Questions
+
+</h2>
+
+</div>
+
+<div class="faq-container">
+
+<div class="faq-item">
+
+<button class="faq-question">
+
+<span>
+
+How do I join?
+
+</span>
+
+<i class="fa-solid fa-plus"></i>
+
+</button>
+
+<div class="faq-answer">
+
+<p>
+
+Copy the server IP and join using Minecraft Java Edition.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<button class="faq-question">
+
+<span>
+
+Is the server free?
+
+</span>
+
+<i class="fa-solid fa-plus"></i>
+
+</button>
+
+<div class="faq-answer">
+
+<p>
+
+Yes!
+
+Strive SMP is completely free to play.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<button class="faq-question">
+
+<span>
+
+Can I play with friends?
+
+</span>
+
+<i class="fa-solid fa-plus"></i>
+
+</button>
+
+<div class="faq-answer">
+
+<p>
+
+Absolutely!
+
+Invite your friends and build together.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer class="footer">
+
+<div class="footer-container">
+
+<div class="footer-column">
+
+<img
+
+class="server-logo"
+
+src="assets/images/logo.png.png"
+
+width="70">
+
+<h2 class="server-name">
+
+STRIVE SMP
+
+</h2>
+
+<p>
+
+Premium Minecraft Survival Multiplayer.
+
+</p>
+
+</div>
+
+<div class="footer-column">
+
+<h3>
+
+Quick Links
+
+</h3>
+
+<ul>
+
+<li><a href="index.html">Home</a></li>
+
+<li><a href="players.html">Players</a></li>
+
+<li><a href="staff.html">Staff</a></li>
+
+<li><a href="store.html">Store</a></li>
+
+<li><a href="news.html">News</a></li>
+
+<li><a href="contact.html">Contact</a></li>
+
+</ul>
+
+</div>
+
+<div class="footer-column">
+
+<h3>
+
+Server
+
+</h3>
+
+<p>
+
+IP
+
+</p>
+
+<strong class="server-ip">
+
+keep-ii.gl.joinmc.link
+
+</strong>
+
+<br><br>
+
+<button id="footer-copy-ip">
+
+Copy IP
+
+</button>
+
+</div>
+
+<div class="footer-column">
+
+<h3>
+
+Community
+
+</h3>
+
+<div class="social-icons">
+
+<a
+
+class="discord-link"
+
+href="#">
+
+<i class="fab fa-discord"></i>
+
+</a>
+
+<a
+
+class="youtube-link"
+
+href="#">
+
+<i class="fab fa-youtube"></i>
+
+</a>
+
+<a href="#">
+
+<i class="fab fa-instagram"></i>
+
+</a>
+
+<a href="#">
+
+<i class="fab fa-github"></i>
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="footer-bottom">
+
+© 2026 Strive SMP • All Rights Reserved
+
+</div>
+
+</footer>
+
+<!-- Floating Shapes -->
+
+<div class="floating-shape shape-1"></div>
+<div class="floating-shape shape-2"></div>
+<div class="floating-shape shape-3"></div>
+
+<!-- Back To Top -->
+
+<button id="backToTop">
+
+<i class="fa-solid fa-arrow-up"></i>
+
+</button>
+
+<!-- Scripts -->
+
+<script src="script.js"></script>
+
+<script src="server-status.js"></script>
+
+<script src="news.js"></script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+
+<script src="particles.js"></script>
+<script src="settings.js"></script>
+</body>
+
+</html>

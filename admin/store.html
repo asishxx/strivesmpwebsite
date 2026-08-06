@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Store Management | Strive SMP</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- ==========================
+        SIDEBAR
+========================== -->
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <h2>
+
+            STRIVE <span>SMP</span>
+
+        </h2>
+
+    </div>
+
+    <ul>
+
+        <li>
+
+            <a href="dashboard.html">
+
+                <i class="fa-solid fa-house"></i>
+
+                Dashboard
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="players.html">
+
+                <i class="fa-solid fa-users"></i>
+
+                Players
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="staff.html">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                Staff
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="announcements.html">
+
+                <i class="fa-solid fa-bullhorn"></i>
+
+                Announcements
+
+            </a>
+
+        </li>
+
+        <li class="active">
+
+            <a href="store.html">
+
+                <i class="fa-solid fa-store"></i>
+
+                Store
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="vote.html">
+
+                <i class="fa-solid fa-check-to-slot"></i>
+
+                Vote Sites
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="messages.html">
+
+                <i class="fa-solid fa-envelope"></i>
+
+                Messages
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="settings.html">
+
+                <i class="fa-solid fa-gear"></i>
+
+                Settings
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="login.html">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </a>
+
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- ==========================
+        MAIN
+========================== -->
+
+<div class="main">
+
+    <div class="topbar">
+
+        <h1>
+
+            🛒 Store Management
+
+        </h1>
+
+        <div class="admin-user">
+
+            <i class="fa-solid fa-user"></i>
+
+            Admin
+
+        </div>
+
+    </div>
+
+    <!-- Statistics -->
+
+    <div class="cards">
+
+        <div class="card">
+
+            <i class="fa-solid fa-box"></i>
+
+            <h2 id="totalProducts">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Products
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-star"></i>
+
+            <h2 id="featuredProducts">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Featured
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-eye"></i>
+
+            <h2 id="visibleProducts">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Visible
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-layer-group"></i>
+
+            <h2 id="categories">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Categories
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Search -->
+
+    <div class="page-actions">
+
+        <input
+
+            id="search"
+
+            type="text"
+
+            placeholder="Search products...">
+
+        <button onclick="openAddModal()">
+
+            <i class="fa-solid fa-plus"></i>
+
+            Add Product
+
+        </button>
+
+    </div>
+
+    <!-- Products Table -->
+
+    <table id="productsTable">
+
+        <thead>
+
+        <tr>
+
+            <th>ID</th>
+
+            <th>Image</th>
+
+            <th>Name</th>
+
+            <th>Category</th>
+
+            <th>Price</th>
+
+            <th>Stock</th>
+
+            <th>Featured</th>
+
+            <th>Visible</th>
+
+            <th>Actions</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        </tbody>
+
+    </table>
+    <!-- ==========================
+            ADD / EDIT PRODUCT MODAL
+    ========================== -->
+
+    <div class="modal" id="productModal">
+
+        <div class="modal-content message-modal">
+
+            <div class="modal-header">
+
+                <h2 id="modalTitle">
+
+                    Add Product
+
+                </h2>
+
+                <span
+                    class="close"
+                    onclick="closeModal()">
+
+                    &times;
+
+                </span>
+
+            </div>
+
+            <div class="modal-body">
+
+                <input
+                    type="hidden"
+                    id="productId">
+
+                <label>
+
+                    Product Name
+
+                </label>
+
+                <input
+                    type="text"
+                    id="name">
+
+                <label>
+
+                    Description
+
+                </label>
+
+                <textarea
+                    id="description"
+                    rows="5"></textarea>
+
+                <label>
+
+                    Product Image URL
+
+                </label>
+
+                <input
+                    type="text"
+                    id="image">
+
+                <img
+                    id="imagePreview"
+                    style="
+                        display:none;
+                        width:100%;
+                        margin-top:15px;
+                        border-radius:12px;
+                        max-height:220px;
+                        object-fit:cover;
+                    ">
+
+                <br><br>
+
+                <label>
+
+                    Category
+
+                </label>
+
+                <select id="category">
+
+                    <option value="Rank">
+
+                        Rank
+
+                    </option>
+
+                    <option value="Crate">
+
+                        Crate
+
+                    </option>
+
+                    <option value="Key">
+
+                        Key
+
+                    </option>
+
+                    <option value="Cosmetic">
+
+                        Cosmetic
+
+                    </option>
+
+                    <option value="Bundle">
+
+                        Bundle
+
+                    </option>
+
+                    <option value="Coin">
+
+                        Coin
+
+                    </option>
+
+                </select>
+
+                <label>
+
+                    Price
+
+                </label>
+
+                <input
+                    type="number"
+                    id="price"
+                    step="0.01">
+
+                <label>
+
+                    Old Price
+
+                </label>
+
+                <input
+                    type="number"
+                    id="old_price"
+                    step="0.01">
+
+                <label>
+
+                    Buy Link
+
+                </label>
+
+                <input
+                    type="text"
+                    id="buy_link">
+
+                <label>
+
+                    Stock
+
+                </label>
+
+                <input
+                    type="number"
+                    id="stock">
+
+                <label>
+
+                    Display Order
+
+                </label>
+
+                <input
+                    type="number"
+                    id="display_order">
+
+                <br>
+
+                <label>
+
+                    <div class="checkbox-group">
+    <label for="featured">Featured Product</label>
+    <input type="checkbox" id="featured">
+</div>
+
+<div class="checkbox-group">
+    <label for="visible">Visible</label>
+    <input type="checkbox" id="visible">
+</div>
+
+                <br><br>
+
+                <button
+                    onclick="saveProduct()">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Save Product
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+    <!-- ==========================
+            IMAGE PREVIEW SCRIPT
+    ========================== -->
+
+    <script>
+
+        const imageInput = document.getElementById("image");
+
+        const preview = document.getElementById("imagePreview");
+
+        imageInput.addEventListener("input", function () {
+
+            if (this.value.trim() !== "") {
+
+                preview.src = this.value;
+
+                preview.style.display = "block";
+
+            }
+
+            else {
+
+                preview.src = "";
+
+                preview.style.display = "none";
+
+            }
+
+        });
+
+    </script>
+
+    <!-- ==========================
+            STORE JAVASCRIPT
+    ========================== -->
+
+    <script src="js/store.js"></script>
+
+</div>
+
+</body>
+
+</html>

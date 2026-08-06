@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>News | Strive SMP</title>
+
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/navbar.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/news.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div id="particles-js"></div>
+
+<video autoplay muted loop playsinline id="bg-video">
+    <source src="assets/video.mp4" type="video/mp4">
+</video>
+
+<div class="video-overlay"></div>
+
+<nav class="navbar">
+
+    <div class="logo">
+        STRIVE <span>SMP</span>
+    </div>
+
+    <ul class="nav-links">
+
+        <li><a href="index.html">Home</a></li>
+        <li><a href="store.html">Store</a></li>
+        <li><a href="rules.html">Rules</a></li>
+        <li><a href="staff.html">Staff</a></li>
+        <li><a href="vote.html">Vote</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="players.html">Players</a></li>
+
+    </ul>
+
+    <div class="menu-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+</nav>
+
+<section class="news-hero">
+
+    <div class="news-content">
+
+        <span class="badge">
+            📰 SERVER NEWS
+        </span>
+
+        <h1>
+            Latest <span>Updates</span>
+        </h1>
+
+        <p>
+            Stay informed with the newest features,
+            events, announcements and changelogs.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="news-section">
+
+    <div class="section-title">
+
+        <span>RECENT POSTS</span>
+
+        <h2>What's New?</h2>
+
+    </div>
+
+    <!-- Dynamic announcements will appear here -->
+
+    <div id="newsContainer" class="news-grid">
+
+        <p style="text-align:center;width:100%;">
+            Loading announcements...
+        </p>
+
+    </div>
+
+</section>
+
+<!--==================================
+        FOOTER
+===================================-->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-column">
+
+            <h2>
+                STRIVE <span>SMP</span>
+            </h2>
+
+            <p>
+                A premium Minecraft Survival Multiplayer
+                experience featuring custom gameplay,
+                events, economy, and an amazing community.
+            </p>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h3>Quick Links</h3>
+
+            <ul>
+
+                <li><a href="index.html">Home</a></li>
+                <li><a href="store.html">Store</a></li>
+                <li><a href="rules.html">Rules</a></li>
+                <li><a href="staff.html">Staff</a></li>
+                <li><a href="vote.html">Vote</a></li>
+                <li><a href="news.html">News</a></li>
+
+            </ul>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h3>Server</h3>
+
+            <p>IP</p>
+
+            <strong>
+                keep-ii.gl.joinmc.link
+            </strong>
+
+            <br><br>
+
+            <button id="footer-copy-ip">
+                Copy IP
+            </button>
+
+        </div>
+
+        <div class="footer-column">
+
+            <h3>Community</h3>
+
+            <div class="social-icons">
+
+                <a href="#"><i class="fab fa-discord"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Strive SMP • All Rights Reserved
+    </div>
+
+</footer>
+
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+<script src="particles.js"></script>
+
+<!-- News API -->
+<script src="news.js"></script>
+
+</body>
+
+</html>

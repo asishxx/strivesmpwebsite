@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Strive SMP Admin</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <h2>STRIVE <span>SMP</span></h2>
+
+    </div>
+
+    <ul>
+
+        <li class="active">
+
+            <a href="dashboard.html">
+
+                <i class="fa-solid fa-house"></i>
+
+                Dashboard
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="players.html">
+
+                <i class="fa-solid fa-users"></i>
+
+                Players
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="staff.html">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                Staff
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="announcements.html">
+
+                <i class="fa-solid fa-bullhorn"></i>
+
+                Announcements
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="store.html">
+
+                <i class="fa-solid fa-store"></i>
+
+                Store
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="vote.html">
+
+                <i class="fa-solid fa-check-to-slot"></i>
+
+                Vote Sites
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="messages.html">
+
+                <i class="fa-solid fa-envelope"></i>
+
+                Messages
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="settings.html">
+
+                <i class="fa-solid fa-gear"></i>
+
+                Settings
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="login.html">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </a>
+
+        </li>
+
+    </ul>
+
+</div>
+
+<div class="main">
+
+    <div class="topbar">
+
+        <h1>Dashboard</h1>
+
+        <div class="admin-user">
+
+            <i class="fa-solid fa-user"></i>
+
+            Admin
+
+        </div>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <i class="fa-solid fa-users"></i>
+
+            <h2 id="totalPlayers">0</h2>
+
+            <p>Total Players</p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-skull"></i>
+
+            <h2 id="totalKills">0</h2>
+
+            <p>Total Kills</p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-heart-crack"></i>
+
+            <h2 id="totalDeaths">0</h2>
+
+            <p>Total Deaths</p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-clock"></i>
+
+            <h2 id="totalPlaytime">0</h2>
+
+            <p>Total Playtime</p>
+
+        </div>
+
+    </div>
+
+    <div class="quick-actions">
+
+        <h2>Quick Actions</h2>
+
+        <div class="action-grid">
+
+            <button onclick="location.href='players.html'">
+
+                <i class="fa-solid fa-user-plus"></i>
+
+                Players
+
+            </button>
+
+            <button onclick="location.href='staff.html'">
+
+                <i class="fa-solid fa-user-shield"></i>
+
+                Staff
+
+            </button>
+
+            <button onclick="location.href='announcements.html'">
+
+                <i class="fa-solid fa-bullhorn"></i>
+
+                Announcements
+
+            </button>
+
+            <button onclick="location.href='store.html'">
+
+                <i class="fa-solid fa-store"></i>
+
+                Store
+
+            </button>
+
+            <button onclick="location.href='vote.html'">
+
+                <i class="fa-solid fa-check-to-slot"></i>
+
+                Vote
+
+            </button>
+
+            <button onclick="location.href='messages.html'">
+
+                <i class="fa-solid fa-envelope"></i>
+
+                Messages
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/dashboard.js"></script>
+
+</body>
+
+</html>

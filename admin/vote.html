@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Vote Sites | Strive SMP Admin</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- ==========================
+        SIDEBAR
+========================== -->
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <h2>
+
+            STRIVE <span>SMP</span>
+
+        </h2>
+
+    </div>
+
+    <ul>
+
+        <li>
+
+            <a href="dashboard.html">
+
+                <i class="fa-solid fa-house"></i>
+
+                Dashboard
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="players.html">
+
+                <i class="fa-solid fa-users"></i>
+
+                Players
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="staff.html">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                Staff
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="announcements.html">
+
+                <i class="fa-solid fa-bullhorn"></i>
+
+                Announcements
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="store.html">
+
+                <i class="fa-solid fa-store"></i>
+
+                Store
+
+            </a>
+
+        </li>
+
+        <li class="active">
+
+            <a href="vote.html">
+
+                <i class="fa-solid fa-check-to-slot"></i>
+
+                Vote Sites
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="messages.html">
+
+                <i class="fa-solid fa-envelope"></i>
+
+                Messages
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="settings.html">
+
+                <i class="fa-solid fa-gear"></i>
+
+                Settings
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="login.html">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </a>
+
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- ==========================
+        MAIN
+========================== -->
+
+<div class="main">
+
+    <div class="topbar">
+
+        <h1>
+
+            🗳 Vote Sites
+
+        </h1>
+
+        <div class="admin-user">
+
+            <i class="fa-solid fa-user"></i>
+
+            Admin
+
+        </div>
+
+    </div>
+
+    <!-- Statistics -->
+
+    <div class="cards">
+
+        <div class="card">
+
+            <i class="fa-solid fa-globe"></i>
+
+            <h2 id="totalSites">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Vote Sites
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-star"></i>
+
+            <h2 id="featuredSites">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Featured
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-eye"></i>
+
+            <h2 id="visibleSites">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Visible
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Search -->
+
+    <div class="page-actions">
+
+        <input
+            id="search"
+            type="text"
+            placeholder="Search vote sites...">
+
+        <button onclick="openAddModal()">
+
+            <i class="fa-solid fa-plus"></i>
+
+            Add Vote Site
+
+        </button>
+
+    </div>
+
+    <!-- Vote Sites Table -->
+
+    <table id="voteTable">
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Logo</th>
+
+                <th>Name</th>
+
+                <th>Reward</th>
+
+                <th>Featured</th>
+
+                <th>Visible</th>
+
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        </tbody>
+
+    </table>
+    <!-- ==========================
+            ADD / EDIT VOTE SITE MODAL
+    ========================== -->
+
+    <div class="modal" id="voteModal">
+
+        <div class="modal-content message-modal">
+
+            <div class="modal-header">
+
+                <h2 id="modalTitle">
+
+                    Add Vote Site
+
+                </h2>
+
+                <span
+                    class="close"
+                    onclick="closeModal()">
+
+                    &times;
+
+                </span>
+
+            </div>
+
+            <div class="modal-body">
+
+                <input
+                    type="hidden"
+                    id="siteId">
+
+                <label>
+
+                    Vote Site Name
+
+                </label>
+
+                <input
+                    type="text"
+                    id="name">
+
+                <label>
+
+                    Description
+
+                </label>
+
+                <textarea
+                    id="description"
+                    rows="4"></textarea>
+
+                <label>
+
+                    Logo URL
+
+                </label>
+
+                <input
+                    type="text"
+                    id="logo">
+
+                <img
+                    id="logoPreview"
+                    style="
+                        display:none;
+                        width:120px;
+                        height:120px;
+                        object-fit:contain;
+                        margin-top:15px;
+                        border-radius:12px;
+                        background:#20273a;
+                        padding:10px;
+                    ">
+
+                <br><br>
+
+                <label>
+
+                    Vote Link
+
+                </label>
+
+                <input
+                    type="text"
+                    id="vote_link">
+
+                <label>
+
+                    Reward
+
+                </label>
+
+                <input
+                    type="text"
+                    id="reward"
+                    placeholder="Example: 2 Vote Keys + $500">
+
+                <label>
+
+                    Display Order
+
+                </label>
+
+                <input
+                    type="number"
+                    id="display_order"
+                    value="0">
+
+                <br>
+
+                <div class="checkbox-group">
+    <label for="featured">
+        Featured Vote Site
+    </label>
+
+    <input
+        type="checkbox"
+        id="featured">
+</div>
+
+<div class="checkbox-group">
+    <label for="visible">
+        Visible
+    </label>
+
+    <input
+        type="checkbox"
+        id="visible"
+        checked>
+</div>
+                <br><br>
+
+                <button onclick="saveSite()">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Save Vote Site
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+    <!-- ==========================
+            LOGO PREVIEW SCRIPT
+    ========================== -->
+
+    <script>
+
+        const logoInput = document.getElementById("logo");
+
+        const logoPreview = document.getElementById("logoPreview");
+
+        logoInput.addEventListener("input", function () {
+
+            if (this.value.trim() !== "") {
+
+                logoPreview.src = this.value;
+
+                logoPreview.style.display = "block";
+
+            }
+
+            else {
+
+                logoPreview.src = "";
+
+                logoPreview.style.display = "none";
+
+            }
+
+        });
+
+    </script>
+
+    <!-- ==========================
+            VOTE JAVASCRIPT
+    ========================== -->
+
+    <script src="js/vote.js"></script>
+
+</div>
+
+</body>
+
+</html>

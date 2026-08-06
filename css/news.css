@@ -1,0 +1,833 @@
+/*=====================================================
+    STRIVE SMP
+    NEWS.CSS
+    PART 1
+    News Hero & News Grid
+======================================================*/
+
+/*==================================
+    NEWS HERO
+==================================*/
+
+.news-hero{
+
+    min-height:80vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:120px 8%;
+
+}
+
+.news-content{
+
+    max-width:850px;
+
+}
+
+.news-content h1{
+
+    font-size:72px;
+
+    line-height:1.15;
+
+    margin:30px 0;
+
+    color:var(--white);
+
+}
+
+.news-content h1 span{
+
+    color:var(--primary);
+
+    text-shadow:
+        0 0 25px rgba(34,255,102,.45),
+        0 0 55px rgba(34,255,102,.18);
+
+}
+
+.news-content p{
+
+    font-size:20px;
+
+    line-height:1.8;
+
+    color:#d6d6d6;
+
+}
+
+/*==================================
+    NEWS SECTION
+==================================*/
+
+.news-section{
+
+    padding:120px 8%;
+
+}
+
+.news-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+
+    gap:35px;
+
+    margin-top:60px;
+
+    max-width:1300px;
+
+    margin-left:auto;
+
+    margin-right:auto;
+
+}
+
+/*==================================
+    NEWS CARD
+==================================*/
+
+.news-post{
+
+    position:relative;
+
+    overflow:hidden;
+
+    padding:40px;
+
+    border-radius:24px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    transition:.35s ease;
+
+}
+
+.news-post::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:4px;
+
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+}
+
+.news-post:hover{
+
+    transform:translateY(-12px);
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.45),
+        0 0 20px rgba(34,255,102,.18);
+
+}
+
+/*==================================
+    DATE BADGE
+==================================*/
+
+.news-date{
+
+    display:inline-flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:8px 18px;
+
+    border-radius:50px;
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    color:#000;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    margin-bottom:22px;
+
+}
+
+/*==================================
+    TITLE
+==================================*/
+
+.news-post h3{
+
+    font-size:30px;
+
+    margin-bottom:18px;
+
+    color:#fff;
+
+}
+
+/*==================================
+    DESCRIPTION
+==================================*/
+
+.news-post p{
+
+    color:#d6d6d6;
+
+    line-height:1.9;
+
+    margin-bottom:28px;
+
+}
+/*=====================================================
+    STRIVE SMP
+    NEWS.CSS
+    PART 2
+    Featured News & Buttons
+======================================================*/
+
+/*==================================
+    FEATURED NEWS
+==================================*/
+
+.news-post.featured{
+
+    border:2px solid rgba(34,255,102,.30);
+
+    box-shadow:
+        0 20px 45px rgba(34,255,102,.15);
+
+}
+
+.news-post.featured::before{
+
+    height:5px;
+
+}
+
+/*==================================
+    FEATURED BADGE
+==================================*/
+
+.featured-badge{
+
+    position:absolute;
+
+    top:20px;
+
+    right:20px;
+
+    padding:8px 18px;
+
+    border-radius:40px;
+
+    background:linear-gradient(
+        135deg,
+        #FFD700,
+        #FF9800
+    );
+
+    color:#111;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+    box-shadow:
+        0 0 20px rgba(255,193,7,.35);
+
+}
+
+/*==================================
+    NEWS IMAGE
+==================================*/
+
+.news-image{
+
+    width:100%;
+
+    height:240px;
+
+    overflow:hidden;
+
+    border-radius:18px;
+
+    margin-bottom:25px;
+
+}
+
+.news-image img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    transition:.45s ease;
+
+}
+
+.news-post:hover .news-image img{
+
+    transform:scale(1.08);
+
+}
+
+/*==================================
+    CATEGORY
+==================================*/
+
+.news-category{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:7px 16px;
+
+    border-radius:40px;
+
+    background:rgba(34,255,102,.10);
+
+    border:1px solid rgba(34,255,102,.25);
+
+    color:var(--primary);
+
+    font-size:13px;
+
+    font-weight:600;
+
+    margin-bottom:18px;
+
+}
+
+/*==================================
+    READ MORE BUTTON
+==================================*/
+
+.news-btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:10px;
+
+    padding:14px 28px;
+
+    border-radius:50px;
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    color:#fff;
+
+    text-decoration:none;
+
+    font-weight:700;
+
+    transition:.35s ease;
+
+    box-shadow:
+        0 10px 25px rgba(34,255,102,.20);
+
+}
+
+.news-btn:hover{
+
+    transform:
+        translateY(-4px)
+        scale(1.03);
+
+    box-shadow:
+        0 16px 35px rgba(34,255,102,.35);
+
+}
+
+/*==================================
+    AUTHOR
+==================================*/
+
+.news-author{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    margin-top:30px;
+
+    padding-top:20px;
+
+    border-top:1px solid rgba(255,255,255,.08);
+
+}
+
+.news-author img{
+
+    width:48px;
+
+    height:48px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:2px solid var(--primary);
+
+}
+
+.news-author h4{
+
+    font-size:16px;
+
+    color:#fff;
+
+}
+
+.news-author span{
+
+    display:block;
+
+    margin-top:4px;
+
+    color:#bdbdbd;
+
+    font-size:13px;
+
+}
+
+/*==================================
+    RESPONSIVE
+==================================*/
+
+@media(max-width:768px){
+
+    .news-image{
+
+        height:210px;
+
+    }
+
+    .featured-badge{
+
+        top:15px;
+
+        right:15px;
+
+        font-size:11px;
+
+        padding:6px 14px;
+
+    }
+
+    .news-btn{
+
+        width:100%;
+
+    }
+
+}
+/*=====================================================
+    STRIVE SMP
+    NEWS.CSS
+    PART 3
+    Sidebar, Newsletter & Pagination
+======================================================*/
+
+/*==================================
+    NEWS LAYOUT
+==================================*/
+
+.news-layout{
+
+    display:grid;
+
+    grid-template-columns:2fr 1fr;
+
+    gap:40px;
+
+    align-items:start;
+
+}
+
+/*==================================
+    SIDEBAR
+==================================*/
+
+.news-sidebar{
+
+    position:sticky;
+
+    top:110px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:30px;
+
+}
+
+/*==================================
+    SIDEBAR BOX
+==================================*/
+
+.sidebar-card{
+
+    padding:30px;
+
+    border-radius:22px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+.sidebar-card h3{
+
+    font-size:24px;
+
+    margin-bottom:22px;
+
+    color:#fff;
+
+}
+
+/*==================================
+    LATEST POSTS
+==================================*/
+
+.latest-post{
+
+    display:flex;
+
+    gap:15px;
+
+    align-items:center;
+
+    padding:14px 0;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+.latest-post:last-child{
+
+    border-bottom:none;
+
+}
+
+.latest-post img{
+
+    width:75px;
+
+    height:75px;
+
+    border-radius:12px;
+
+    object-fit:cover;
+
+}
+
+.latest-post h4{
+
+    font-size:16px;
+
+    margin-bottom:6px;
+
+    color:#fff;
+
+}
+
+.latest-post span{
+
+    font-size:13px;
+
+    color:#bdbdbd;
+
+}
+
+/*==================================
+    CATEGORIES
+==================================*/
+
+.news-categories{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:12px;
+
+}
+
+.news-categories a{
+
+    padding:10px 18px;
+
+    border-radius:30px;
+
+    text-decoration:none;
+
+    color:#fff;
+
+    background:rgba(255,255,255,.06);
+
+    transition:.3s;
+
+}
+
+.news-categories a:hover{
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    color:#000;
+
+}
+
+/*==================================
+    NEWSLETTER
+==================================*/
+
+.newsletter{
+
+    padding:35px;
+
+    text-align:center;
+
+    border-radius:22px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+.newsletter h3{
+
+    margin-bottom:15px;
+
+    font-size:28px;
+
+}
+
+.newsletter p{
+
+    color:#d6d6d6;
+
+    line-height:1.8;
+
+    margin-bottom:25px;
+
+}
+
+.newsletter input{
+
+    width:100%;
+
+    padding:16px 18px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:50px;
+
+    background:rgba(255,255,255,.08);
+
+    color:#fff;
+
+    margin-bottom:18px;
+
+}
+
+.newsletter input::placeholder{
+
+    color:#bdbdbd;
+
+}
+
+.newsletter button{
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    font-weight:700;
+
+    color:#fff;
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    transition:.35s;
+
+}
+
+.newsletter button:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+        0 15px 35px rgba(34,255,102,.30);
+
+}
+
+/*==================================
+    PAGINATION
+==================================*/
+
+.pagination{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:15px;
+
+    margin-top:70px;
+
+}
+
+.pagination a{
+
+    width:48px;
+
+    height:48px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-decoration:none;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.08);
+
+    color:#fff;
+
+    transition:.35s;
+
+}
+
+.pagination a:hover,
+
+.pagination a.active{
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    color:#000;
+
+}
+
+/*==================================
+    RESPONSIVE
+==================================*/
+
+@media(max-width:992px){
+
+    .news-layout{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .news-sidebar{
+
+        position:static;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .newsletter{
+
+        padding:30px 25px;
+
+    }
+
+    .latest-post{
+
+        align-items:flex-start;
+
+    }
+
+    .pagination{
+
+        flex-wrap:wrap;
+
+    }
+
+}

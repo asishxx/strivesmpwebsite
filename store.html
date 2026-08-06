@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Store | Strive SMP</title>
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/store.css">
+
+    <!-- Google Font -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+    <div id="particles-js"></div>
+
+<!--==============================
+        BACKGROUND VIDEO
+===============================-->
+
+<video
+    autoplay
+    muted
+    loop
+    playsinline
+    id="bg-video">
+
+    <source
+        src="assets/video.mp4"
+        type="video/mp4">
+
+</video>
+
+<div class="video-overlay"></div>
+
+<!--==============================
+        NAVBAR
+===============================-->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        STRIVE <span>SMP</span>
+
+    </div>
+
+    <ul class="nav-links">
+
+        <li><a href="index.html">Home</a></li>
+
+        <li><a href="store.html">Store</a></li>
+
+        <li><a href="rules.html">Rules</a></li>
+
+        <li><a href="staff.html">Staff</a></li>
+
+        <li><a href="vote.html">Vote</a></li>
+
+        <li><a href="news.html">News</a></li>
+
+        <li><a href="contact.html">Contact</a></li>
+
+        <li><a href="players.html">Players</a></li>
+
+    </ul>
+
+    <div class="menu-toggle">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+
+</nav>
+
+<!--==============================
+        STORE HERO
+===============================-->
+
+<section class="store-hero">
+
+    <div class="store-content">
+
+        <span class="badge">
+
+            ⭐ SUPPORT STRIVE SMP
+
+        </span>
+
+        <h1>
+
+            Upgrade Your
+            <span>Adventure</span>
+
+        </h1>
+
+        <p>
+
+            Purchase ranks, crates, and exclusive cosmetics
+            while supporting the future development of
+            Strive SMP.
+
+        </p>
+
+        <a href="#ranks" class="join-btn">
+
+            <i class="fa-solid fa-cart-shopping"></i>
+
+            Browse Store
+
+        </a>
+
+    </div>
+
+</section>
+
+<!--==============================
+        RANKS SECTION
+===============================-->
+
+<section
+    class="store-section"
+    id="ranks">
+
+    <div class="section-title">
+
+        <span>PREMIUM RANKS</span>
+
+        <h2>
+            Choose Your Rank
+        </h2>
+
+        <p>
+            Unlock amazing perks and stand out on the server.
+        </p>
+
+    </div>
+
+    <!-- Dynamic Rank Cards -->
+    <div
+        id="rankContainer"
+        class="rank-grid">
+
+    </div>
+
+</section>
+
+<!--==================================
+        STORE ITEMS
+===================================-->
+
+<section class="store-section">
+
+    <div class="section-title">
+
+        <span>MORE ITEMS</span>
+
+        <h2>
+            Upgrade Your Experience
+        </h2>
+
+        <p>
+            Choose from crates, coins, and exclusive bundles.
+        </p>
+
+    </div>
+
+    <!-- Dynamic Store Cards -->
+    <div
+        id="products"
+        class="store-grid">
+
+    </div>
+
+</section>
+
+<!--==================================
+        STORE INFORMATION
+===================================-->
+
+<section class="store-info">
+
+    <div class="section-title">
+
+        <span>WHY SUPPORT US?</span>
+
+        <h2>Every Purchase Helps</h2>
+
+        <p>
+            Your purchases directly support Strive SMP and help us improve the server.
+        </p>
+
+    </div>
+
+    <div class="info-grid">
+
+        <div class="info-card">
+
+            <i class="fa-solid fa-server"></i>
+
+            <h3>Better Hosting</h3>
+
+            <p>
+                Your support helps us maintain powerful hardware for smoother gameplay and lower lag.
+            </p>
+
+        </div>
+
+        <div class="info-card">
+
+            <i class="fa-solid fa-code"></i>
+
+            <h3>New Features</h3>
+
+            <p>
+                Donations allow us to develop custom plugins, events, and exciting new gameplay.
+            </p>
+
+        </div>
+
+        <div class="info-card">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            <h3>Server Security</h3>
+
+            <p>
+                We invest in backups, anti-cheat systems, and protection to keep your progress safe.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--==================================
+        PAYMENT METHODS
+===================================-->
+
+<section class="payment-section">
+
+    <div class="section-title">
+
+        <span>SECURE PAYMENTS</span>
+
+        <h2>Accepted Payment Methods</h2>
+
+    </div>
+
+    <div class="payment-grid">
+
+        <div class="payment-card">
+            <i class="fa-brands fa-paypal"></i>
+            <h3>PayPal</h3>
+        </div>
+
+        <div class="payment-card">
+            <i class="fa-solid fa-credit-card"></i>
+            <h3>Credit / Debit Card</h3>
+        </div>
+
+        <div class="payment-card">
+            <i class="fa-solid fa-wallet"></i>
+            <h3>UPI (Optional)</h3>
+        </div>
+
+    </div>
+
+</section>
+<!--==================================
+        FOOTER
+===================================-->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- Brand -->
+
+        <div class="footer-column">
+
+            <h2>
+
+                STRIVE <span>SMP</span>
+
+            </h2>
+
+            <p>
+
+                A premium Minecraft Survival Multiplayer
+                experience featuring custom gameplay,
+                events, economy, and an amazing community.
+
+            </p>
+
+        </div>
+
+        <!-- Quick Links -->
+
+        <div class="footer-column">
+
+            <h3>
+
+                Quick Links
+
+            </h3>
+
+            <ul>
+
+                <li><a href="index.html">Home</a></li>
+
+                <li><a href="store.html">Store</a></li>
+
+                <li><a href="rules.html">Rules</a></li>
+
+                <li><a href="staff.html">Staff</a></li>
+
+                <li><a href="vote.html">Vote</a></li>
+
+                <li><a href="news.html">News</a></li>
+
+            </ul>
+
+        </div>
+
+        <!-- Server -->
+
+        <div class="footer-column">
+
+            <h3>
+
+                Server
+
+            </h3>
+
+            <p>
+
+                IP
+
+            </p>
+
+            <strong>
+
+                keep-ii.gl.joinmc.link
+
+            </strong>
+
+            <br><br>
+
+            <button id="footer-copy-ip">
+
+                Copy IP
+
+            </button>
+
+        </div>
+
+        <!-- Social -->
+
+        <div class="footer-column">
+
+            <h3>
+
+                Community
+
+            </h3>
+
+            <div class="social-icons">
+
+                <a href="#">
+
+                    <i class="fab fa-discord"></i>
+
+                </a>
+
+                <a href="#">
+
+                    <i class="fab fa-youtube"></i>
+
+                </a>
+
+                <a href="#">
+
+                    <i class="fab fa-instagram"></i>
+
+                </a>
+
+                <a href="#">
+
+                    <i class="fab fa-github"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        © 2026 Strive SMP • All Rights Reserved
+
+    </div>
+
+</footer>
+
+<script src="script.js"></script>
+<script src="store.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+<script src="particles.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,899 @@
+/*=====================================================
+    STRIVE SMP
+    STORE.CSS
+    PART 1
+    Store Hero & Rank Cards
+======================================================*/
+
+/*==================================
+    STORE HERO
+==================================*/
+
+.store-hero{
+    min-height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:120px 8%;
+}
+
+.store-content{
+    max-width:850px;
+}
+
+.store-content h1{
+    font-size:72px;
+    line-height:1.1;
+    margin:30px 0;
+    color:var(--white);
+}
+
+.store-content h1 span{
+    color:var(--primary);
+    text-shadow:
+        0 0 20px rgba(34,255,102,.45),
+        0 0 45px rgba(34,255,102,.2);
+}
+
+.store-content p{
+    color:#d8d8d8;
+    font-size:20px;
+    line-height:1.8;
+    margin-bottom:45px;
+}
+
+/*==================================
+    STORE SECTION
+==================================*/
+
+.store-section{
+    padding:120px 8%;
+}
+
+/*==================================
+    SECTION SPACING
+==================================*/
+
+.store-section .section-title{
+    margin-bottom:70px;
+}
+
+/*==================================
+    RANK GRID
+==================================*/
+
+.rank-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:35px;
+}
+
+/*==================================
+    RANK CARD
+==================================*/
+
+.rank-card{
+    position:relative;
+    overflow:hidden;
+
+    padding:45px 35px;
+
+    border-radius:26px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.10);
+
+    transition:.4s ease;
+}
+
+.rank-card:hover{
+    transform:
+        translateY(-15px)
+        scale(1.03);
+}
+
+/*==================================
+    TOP BORDER
+==================================*/
+
+.rank-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:5px;
+}
+
+/*==================================
+    VIP
+==================================*/
+
+.vip::before{
+    background:#22ff66;
+}
+
+.vip:hover{
+    box-shadow:
+        0 20px 45px rgba(34,255,102,.28);
+}
+
+/*==================================
+    MVP
+==================================*/
+
+.mvp::before{
+    background:#7d4dff;
+}
+
+.mvp:hover{
+    box-shadow:
+        0 20px 45px rgba(125,77,255,.30);
+}
+
+/*==================================
+    LEGEND
+==================================*/
+
+.legend::before{
+    background:#ffbf00;
+}
+
+.legend:hover{
+    box-shadow:
+        0 20px 45px rgba(255,191,0,.35);
+}
+
+/*==================================
+    POPULAR TAG
+==================================*/
+
+.popular{
+    position:absolute;
+
+    top:20px;
+    right:-45px;
+
+    padding:8px 55px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #FFD700,
+            #FF9800
+        );
+
+    color:#000;
+
+    font-size:13px;
+    font-weight:700;
+
+    transform:rotate(45deg);
+
+    letter-spacing:.5px;
+}
+
+/*==================================
+    RANK TITLE
+==================================*/
+
+.rank-card h3{
+    font-size:34px;
+    margin-bottom:15px;
+    color:#fff;
+}
+
+/*==================================
+    PRICE
+==================================*/
+
+.rank-card h1{
+    font-size:58px;
+    color:var(--primary);
+    margin-bottom:30px;
+
+    text-shadow:
+        0 0 15px rgba(34,255,102,.25);
+}
+
+/*==================================
+    FEATURES LIST
+==================================*/
+
+.rank-card ul{
+    list-style:none;
+    margin-bottom:35px;
+}
+
+.rank-card ul li{
+    margin:18px 0;
+    color:#d6d6d6;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.rank-card ul li i{
+    color:var(--primary);
+    font-size:16px;
+}
+
+/*==================================
+    BUY BUTTON
+==================================*/
+
+.rank-card button{
+    width:100%;
+
+    padding:17px;
+
+    border:none;
+    outline:none;
+
+    border-radius:60px;
+
+    cursor:pointer;
+
+    font-size:17px;
+    font-weight:700;
+
+    color:#fff;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+    transition:.35s ease;
+}
+
+.rank-card button:hover{
+    transform:translateY(-4px);
+    box-shadow:
+        0 10px 30px rgba(34,255,102,.35);
+}
+
+.rank-card button:active{
+    transform:scale(.97);
+}
+
+/*==================================
+    RESPONSIVE
+==================================*/
+
+@media(max-width:768px){
+
+    .store-hero{
+        padding:110px 25px 70px;
+    }
+
+    .store-content h1{
+        font-size:50px;
+    }
+
+    .store-content p{
+        font-size:17px;
+    }
+
+    .rank-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+/*=====================================================
+    STRIVE SMP
+    STORE.CSS
+    PART 2
+    Store Items & Featured Cards
+======================================================*/
+
+/*==================================
+    STORE ITEMS GRID
+==================================*/
+
+.store-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:35px;
+    margin-top:60px;
+}
+
+/*==================================
+    STORE CARD
+==================================*/
+
+.store-card{
+    position:relative;
+    overflow:hidden;
+
+    text-align:center;
+
+    padding:45px 35px;
+
+    border-radius:24px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    transition:.35s ease;
+}
+
+.store-card:hover{
+    transform:
+        translateY(-12px)
+        scale(1.02);
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.45);
+}
+
+/*==================================
+    TOP GLOW
+==================================*/
+
+.store-card::before{
+    content:"";
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:4px;
+
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary)
+    );
+}
+
+/*==================================
+    ICON
+==================================*/
+
+.store-card i{
+    font-size:60px;
+    color:var(--primary);
+
+    margin-bottom:25px;
+
+    text-shadow:
+        0 0 20px rgba(34,255,102,.35);
+}
+
+/*==================================
+    TITLE
+==================================*/
+
+.store-card h3{
+    font-size:30px;
+    margin-bottom:15px;
+    color:#fff;
+}
+
+/*==================================
+    PRICE
+==================================*/
+
+.store-card h2{
+    font-size:42px;
+    margin-bottom:20px;
+
+    color:var(--primary);
+
+    text-shadow:
+        0 0 12px rgba(34,255,102,.25);
+}
+
+/*==================================
+    DESCRIPTION
+==================================*/
+
+.store-card p{
+    color:#d4d4d4;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+/*==================================
+    BUY BUTTON
+==================================*/
+
+.store-card button{
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+    outline:none;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    color:#fff;
+
+    font-size:17px;
+    font-weight:700;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+    transition:.35s ease;
+}
+
+.store-card button:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+        0 10px 30px rgba(34,255,102,.35);
+
+}
+
+.store-card button:active{
+
+    transform:scale(.97);
+
+}
+
+/*==================================
+    FEATURED CARD
+==================================*/
+
+.featured{
+
+    border:2px solid #FFD700;
+
+    box-shadow:
+        0 0 25px rgba(255,215,0,.15);
+
+}
+
+.featured:hover{
+
+    box-shadow:
+        0 20px 45px rgba(255,215,0,.35);
+
+}
+
+/*==================================
+    FEATURED BADGE
+==================================*/
+
+.featured-badge{
+
+    position:absolute;
+
+    top:18px;
+    right:18px;
+
+    padding:8px 16px;
+
+    border-radius:30px;
+
+    background:#FFD700;
+
+    color:#000;
+
+    font-size:12px;
+    font-weight:700;
+
+    letter-spacing:.5px;
+
+    text-transform:uppercase;
+
+}
+
+/*==================================
+    CARD SHINE EFFECT
+==================================*/
+
+.store-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:-120%;
+
+    width:60%;
+    height:100%;
+
+    background:
+        linear-gradient(
+            120deg,
+            transparent,
+            rgba(255,255,255,.22),
+            transparent
+        );
+
+    transform:skewX(-25deg);
+
+    transition:.8s;
+
+}
+
+.store-card:hover::after{
+
+    left:160%;
+
+}
+
+/*==================================
+    RESPONSIVE
+==================================*/
+
+@media(max-width:768px){
+
+    .store-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .store-card{
+
+        padding:35px 28px;
+
+    }
+
+    .store-card h3{
+
+        font-size:26px;
+
+    }
+
+    .store-card h2{
+
+        font-size:36px;
+
+    }
+
+}
+/*=====================================================
+    STRIVE SMP
+    STORE.CSS
+    PART 3
+    Store Info, Payment & Responsive
+======================================================*/
+
+/*==================================
+    STORE INFORMATION
+==================================*/
+
+.store-info,
+.payment-section{
+    padding:120px 8%;
+}
+
+/*==================================
+    GRID LAYOUT
+==================================*/
+
+.info-grid,
+.payment-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+    margin-top:60px;
+}
+
+/*==================================
+    INFO CARD
+==================================*/
+
+.info-card,
+.payment-card{
+
+    position:relative;
+
+    text-align:center;
+
+    padding:40px 30px;
+
+    border-radius:22px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    overflow:hidden;
+
+    transition:.35s ease;
+
+}
+
+.info-card:hover,
+.payment-card:hover{
+
+    transform:
+        translateY(-10px);
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.40);
+
+}
+
+/*==================================
+    TOP BORDER
+==================================*/
+
+.info-card::before,
+.payment-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:4px;
+
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+}
+
+/*==================================
+    ICON
+==================================*/
+
+.info-card i,
+.payment-card i{
+
+    font-size:55px;
+
+    color:var(--primary);
+
+    margin-bottom:25px;
+
+    text-shadow:
+        0 0 18px rgba(34,255,102,.30);
+
+}
+
+/*==================================
+    TITLE
+==================================*/
+
+.info-card h3,
+.payment-card h3{
+
+    font-size:26px;
+
+    margin-bottom:15px;
+
+    color:#fff;
+
+}
+
+/*==================================
+    DESCRIPTION
+==================================*/
+
+.info-card p,
+.payment-card p{
+
+    color:#d5d5d5;
+
+    line-height:1.8;
+
+}
+
+/*==================================
+    PAYMENT LIST
+==================================*/
+
+.payment-card ul{
+
+    list-style:none;
+
+    margin-top:18px;
+
+}
+
+.payment-card ul li{
+
+    margin:12px 0;
+
+    color:#d6d6d6;
+
+}
+
+/*==================================
+    PAYMENT BADGE
+==================================*/
+
+.payment-badge{
+
+    display:inline-block;
+
+    margin-top:18px;
+
+    padding:8px 18px;
+
+    border-radius:30px;
+
+    background:rgba(34,255,102,.12);
+
+    border:1px solid rgba(34,255,102,.25);
+
+    color:var(--primary);
+
+    font-size:14px;
+
+    font-weight:700;
+
+}
+
+/*==================================
+    STORE NOTICE
+==================================*/
+
+.store-notice{
+
+    max-width:900px;
+
+    margin:80px auto 0;
+
+    padding:35px;
+
+    border-radius:22px;
+
+    text-align:center;
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+}
+
+.store-notice h3{
+
+    color:var(--primary);
+
+    margin-bottom:18px;
+
+    font-size:30px;
+
+}
+
+.store-notice p{
+
+    color:#d5d5d5;
+
+    line-height:1.9;
+
+}
+
+/*==================================
+    RESPONSIVE
+==================================*/
+
+@media(max-width:900px){
+
+    .info-grid,
+    .payment-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .store-info,
+    .payment-section{
+
+        padding:90px 25px;
+
+    }
+
+    .info-card,
+    .payment-card{
+
+        padding:35px 25px;
+
+    }
+
+    .info-card h3,
+    .payment-card h3{
+
+        font-size:24px;
+
+    }
+
+    .store-notice{
+
+        padding:25px;
+
+    }
+
+    .store-notice h3{
+
+        font-size:24px;
+
+    }
+
+}
+
+@media(max-width:480px){
+
+    .payment-badge{
+
+        width:100%;
+
+    }
+
+}
+
+.buy-btn{
+
+display:inline-block;
+
+padding:12px 24px;
+
+background:#6d5efc;
+
+color:white;
+
+text-decoration:none;
+
+border-radius:8px;
+
+margin-top:20px;
+
+font-weight:600;
+
+transition:.3s;
+
+}
+
+.buy-btn:hover{
+
+transform:translateY(-3px);
+
+background:#5a49ff;
+
+}
+/*==================================
+        STORE IMAGES
+===================================*/
+
+.store-image{
+    width:100%;
+    aspect-ratio:16/9;
+    object-fit:contain;
+    background:#151515;
+    border-radius:12px;
+    padding:8px;
+}

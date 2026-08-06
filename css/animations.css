@@ -1,0 +1,469 @@
+/*=====================================================
+    STRIVE SMP
+    ANIMATIONS.CSS
+    PART 1
+    Global Keyframes
+======================================================*/
+
+/*==================================
+    HERO FADE
+==================================*/
+
+@keyframes heroFade{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(50px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*==================================
+    HERO FLOAT
+==================================*/
+
+@keyframes heroFloat{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-18px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*==================================
+    HERO GLOW
+==================================*/
+
+@keyframes heroGlow{
+
+    0%{
+
+        filter:
+        drop-shadow(0 0 20px rgba(34,255,102,.25));
+
+    }
+
+    50%{
+
+        filter:
+        drop-shadow(0 0 45px rgba(34,255,102,.65));
+
+    }
+
+    100%{
+
+        filter:
+        drop-shadow(0 0 20px rgba(34,255,102,.25));
+
+    }
+
+}
+
+/*==================================
+    BADGE PULSE
+==================================*/
+
+@keyframes pulseBadge{
+
+    0%{
+
+        box-shadow:0 0 12px rgba(34,255,102,.15);
+
+    }
+
+    50%{
+
+        box-shadow:0 0 30px rgba(34,255,102,.40);
+
+    }
+
+    100%{
+
+        box-shadow:0 0 12px rgba(34,255,102,.15);
+
+    }
+
+}
+
+/*==================================
+    GLOW PULSE
+==================================*/
+
+@keyframes glowPulse{
+
+    0%{
+
+        transform:scale(1);
+
+        opacity:.6;
+
+    }
+
+    50%{
+
+        transform:scale(1.12);
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+        opacity:.6;
+
+    }
+
+}
+
+/*==================================
+    GLOW RING
+==================================*/
+
+@keyframes pulseRing{
+
+    0%{
+
+        transform:scale(1);
+
+        opacity:.55;
+
+    }
+
+    50%{
+
+        transform:scale(1.10);
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+        opacity:.55;
+
+    }
+
+}
+
+/*==================================
+    ROTATING RING
+==================================*/
+
+@keyframes rotateRing{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+/*=====================================================
+    STRIVE SMP
+    ANIMATIONS.CSS
+    PART 2
+======================================================*/
+
+/*==================================
+    FLOATING ORBS
+==================================*/
+
+@keyframes orbFloat{
+
+    0%{
+
+        transform:
+            translateY(0)
+            translateX(0);
+
+        opacity:0;
+
+    }
+
+    25%{
+
+        opacity:1;
+
+    }
+
+    50%{
+
+        transform:
+            translateY(-30px)
+            translateX(10px);
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:
+            translateY(-60px)
+            translateX(-10px);
+
+        opacity:0;
+
+    }
+
+}
+
+/*==================================
+    STATUS DOT
+==================================*/
+
+@keyframes pulseStatus{
+
+    0%{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+    50%{
+
+        transform:scale(1.25);
+
+        opacity:.45;
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+/*==================================
+    RIPPLE EFFECT
+==================================*/
+
+.ripple{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    transform:translate(-50%,-50%);
+
+    pointer-events:none;
+
+    background:rgba(255,255,255,.45);
+
+    animation:ripple .6s linear;
+
+}
+
+@keyframes ripple{
+
+    from{
+
+        width:10px;
+
+        height:10px;
+
+        opacity:1;
+
+    }
+
+    to{
+
+        width:520px;
+
+        height:520px;
+
+        opacity:0;
+
+    }
+
+}
+
+/*==================================
+    SCROLL REVEAL
+==================================*/
+
+.hidden{
+
+    opacity:0;
+
+    transform:translateY(70px);
+
+    transition:
+        opacity .9s ease,
+        transform .9s ease;
+
+}
+
+.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+/*==================================
+    BACK TO TOP
+==================================*/
+
+#backToTop{
+
+    transition:
+        opacity .35s,
+        transform .35s,
+        visibility .35s;
+
+}
+
+#backToTop.show-top{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:translateY(0);
+
+}
+
+/*==================================
+    FADE IN
+==================================*/
+
+.fade-in{
+
+    animation:heroFade .8s ease forwards;
+
+}
+
+/*==================================
+    FLOAT
+==================================*/
+
+.float{
+
+    animation:heroFloat 6s ease-in-out infinite;
+
+}
+
+/*==================================
+    GLOW
+==================================*/
+
+.glow{
+
+    animation:heroGlow 3s ease-in-out infinite;
+
+}
+
+/*==================================
+    BADGE
+==================================*/
+
+.pulse-badge{
+
+    animation:pulseBadge 2s infinite;
+
+}
+
+/*==================================
+    HOVER LIFT
+==================================*/
+
+.hover-lift{
+
+    transition:
+        transform .35s,
+        box-shadow .35s;
+
+}
+
+.hover-lift:hover{
+
+    transform:translateY(-10px);
+
+}
+
+/*==================================
+    HOVER SCALE
+==================================*/
+
+.hover-scale{
+
+    transition:transform .35s;
+
+}
+
+.hover-scale:hover{
+
+    transform:scale(1.05);
+
+}
+
+/*==================================
+    SPIN
+==================================*/
+
+.spin{
+
+    animation:rotateRing 20s linear infinite;
+
+}
+
+/*==================================
+    DISABLE ANIMATIONS
+==================================*/
+
+@media (prefers-reduced-motion: reduce){
+
+    *{
+
+        animation:none !important;
+
+        transition:none !important;
+
+        scroll-behavior:auto !important;
+
+    }
+
+}

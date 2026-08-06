@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Vote | Strive SMP</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/vote.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+<div id="particles-js"></div>
+<!-- Background -->
+
+<video autoplay muted loop playsinline id="bg-video">
+
+    <source src="assets/video.mp4" type="video/mp4">
+
+</video>
+
+<div class="video-overlay"></div>
+
+<!-- Navbar -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        STRIVE <span>SMP</span>
+
+    </div>
+
+    <ul class="nav-links">
+
+        <li><a href="index.html">Home</a></li>
+
+        <li><a href="store.html">Store</a></li>
+
+        <li><a href="rules.html">Rules</a></li>
+
+        <li><a href="staff.html">Staff</a></li>
+
+        <li><a href="vote.html">Vote</a></li>
+
+        <li><a href="news.html">News</a></li>
+
+        <li><a href="contact.html">Contact</a></li>
+
+        <li><a href="players.html">Players</a></li>
+
+    </ul>
+
+    <div class="menu-toggle">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+
+</nav>
+
+<!-- Hero -->
+
+<section class="vote-hero">
+
+    <div class="vote-content">
+
+        <span class="badge">
+
+            🗳 SUPPORT STRIVE SMP
+
+        </span>
+
+        <h1>
+
+            Vote Every Day &
+            <span>Earn Rewards!</span>
+
+        </h1>
+
+        <p>
+
+            Voting helps Strive SMP grow while rewarding you
+            with exciting in-game prizes.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- Vote Sites -->
+
+<section class="vote-section">
+
+    <div class="section-title">
+
+        <span>VOTE FOR US</span>
+
+        <h2>Support Strive SMP</h2>
+
+        <p>
+            Vote every day to earn awesome in-game rewards!
+        </p>
+
+    </div>
+
+    <div id="voteContainer" class="vote-grid">
+
+    </div>
+
+</section>
+<!--==================================
+        VOTE REWARDS
+===================================-->
+
+<section class="vote-rewards">
+
+    <div class="section-title">
+
+        <span>DAILY REWARDS</span>
+
+        <h2>What You'll Receive</h2>
+
+        <p>
+
+            Every vote helps Strive SMP grow and earns you valuable in-game rewards.
+
+        </p>
+
+    </div>
+
+    <div class="reward-grid">
+
+        <div class="reward-card">
+
+            <i class="fa-solid fa-gift"></i>
+
+            <h3>Vote Crate Key</h3>
+
+            <p>
+
+                Receive 1 Vote Crate Key for every successful vote.
+
+            </p>
+
+        </div>
+
+        <div class="reward-card">
+
+            <i class="fa-solid fa-coins"></i>
+
+            <h3>500 Coins</h3>
+
+            <p>
+
+                Spend your coins on cosmetics and exclusive items.
+
+            </p>
+
+        </div>
+
+        <div class="reward-card">
+
+            <i class="fa-solid fa-star"></i>
+
+            <h3>Vote Points</h3>
+
+            <p>
+
+                Collect points and exchange them for rare rewards.
+
+            </p>
+
+        </div>
+
+        <div class="reward-card">
+
+            <i class="fa-solid fa-fire"></i>
+
+            <h3>Vote Streak Bonus</h3>
+
+            <p>
+
+                Vote every day to unlock bigger and better rewards.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!--==================================
+        TOP VOTERS
+===================================-->
+
+<section class="leaderboard">
+
+    <div class="section-title">
+
+        <span>TOP VOTERS</span>
+
+        <h2>Monthly Leaderboard</h2>
+
+        <p>
+
+            The top supporters receive exclusive rewards every month.
+
+        </p>
+
+    </div>
+
+    <div class="leaderboard-table">
+
+        <div class="leaderboard-row">
+
+            <span>🥇 PlayerOne</span>
+
+            <strong>128 Votes</strong>
+
+        </div>
+
+        <div class="leaderboard-row">
+
+            <span>🥈 Steve</span>
+
+            <strong>112 Votes</strong>
+
+        </div>
+
+        <div class="leaderboard-row">
+
+            <span>🥉 Alex</span>
+
+            <strong>104 Votes</strong>
+
+        </div>
+
+        <div class="leaderboard-row">
+
+            <span>#4 Ender</span>
+
+            <strong>98 Votes</strong>
+
+        </div>
+
+        <div class="leaderboard-row">
+
+            <span>#5 Herobrine</span>
+
+            <strong>94 Votes</strong>
+
+        </div>
+
+    </div>
+
+</section>
+<!--==================================
+        FOOTER
+===================================-->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- Brand -->
+
+        <div class="footer-column">
+
+            <h2>
+
+                STRIVE <span>SMP</span>
+
+            </h2>
+
+            <p>
+
+                A premium Minecraft Survival Multiplayer
+                experience featuring custom gameplay,
+                events, economy, and an amazing community.
+
+            </p>
+
+        </div>
+
+        <!-- Quick Links -->
+
+        <div class="footer-column">
+
+            <h3>
+
+                Quick Links
+
+            </h3>
+
+            <ul>
+
+                <li><a href="index.html">Home</a></li>
+
+                <li><a href="store.html">Store</a></li>
+
+                <li><a href="rules.html">Rules</a></li>
+
+                <li><a href="staff.html">Staff</a></li>
+
+                <li><a href="vote.html">Vote</a></li>
+
+                <li><a href="news.html">News</a></li>
+
+            </ul>
+
+        </div>
+
+        <!-- Server -->
+
+        <div class="footer-column">
+
+            <h3>
+
+                Server
+
+            </h3>
+
+            <p>
+
+                IP
+
+            </p>
+
+            <strong>
+
+                keep-ii.gl.joinmc.link
+
+            </strong>
+
+            <br><br>
+
+            <button id="footer-copy-ip">
+
+                Copy IP
+
+            </button>
+
+        </div>
+
+        <!-- Social -->
+
+        <div class="footer-column">
+
+            <h3>
+
+                Community
+
+            </h3>
+
+            <div class="social-icons">
+
+                <a href="#">
+
+                    <i class="fab fa-discord"></i>
+
+                </a>
+
+                <a href="#">
+
+                    <i class="fab fa-youtube"></i>
+
+                </a>
+
+                <a href="#">
+
+                    <i class="fab fa-instagram"></i>
+
+                </a>
+
+                <a href="#">
+
+                    <i class="fab fa-github"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        © 2026 Strive SMP • All Rights Reserved
+
+    </div>
+
+</footer>
+
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+<script src="particles.js"></script>
+<script src="vote.js"></script>
+
+</body>
+
+</html>

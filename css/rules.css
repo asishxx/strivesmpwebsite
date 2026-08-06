@@ -1,0 +1,465 @@
+/*=====================================================
+    STRIVE SMP
+    RULES.CSS
+    PART 1
+    Rules Hero & Rules Section
+======================================================*/
+
+/*==================================
+    RULES HERO
+==================================*/
+
+.rules-hero{
+    min-height:80vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:120px 8%;
+}
+
+.rules-content{
+    max-width:850px;
+}
+
+.rules-content h1{
+    font-size:72px;
+    line-height:1.15;
+    margin:30px 0;
+    color:var(--white);
+}
+
+.rules-content h1 span{
+    color:var(--primary);
+    text-shadow:
+        0 0 25px rgba(34,255,102,.45),
+        0 0 50px rgba(34,255,102,.20);
+}
+
+.rules-content p{
+    font-size:20px;
+    line-height:1.8;
+    color:#d6d6d6;
+}
+
+/*==================================
+    RULES SECTION
+==================================*/
+
+.rules-section{
+    padding:120px 8%;
+}
+
+.rules-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:35px;
+    margin-top:60px;
+}
+
+/*==================================
+    RULE CARD
+==================================*/
+
+.rule-card{
+    position:relative;
+    overflow:hidden;
+
+    text-align:center;
+
+    padding:45px 35px;
+
+    border-radius:24px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    transition:.35s ease;
+}
+
+.rule-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+
+    width:100%;
+    height:4px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--primary),
+            var(--secondary)
+        );
+}
+
+.rule-card:hover{
+    transform:
+        translateY(-12px);
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.45),
+        0 0 25px rgba(34,255,102,.18);
+}
+
+/*==================================
+    ICON
+==================================*/
+
+.rule-card i{
+    font-size:58px;
+    color:var(--primary);
+
+    margin-bottom:25px;
+
+    text-shadow:
+        0 0 20px rgba(34,255,102,.35);
+}
+
+/*==================================
+    TITLE
+==================================*/
+
+.rule-card h3{
+    font-size:28px;
+    margin-bottom:18px;
+    color:#fff;
+}
+
+/*==================================
+    DESCRIPTION
+==================================*/
+
+.rule-card p{
+    color:#d6d6d6;
+    line-height:1.8;
+}
+
+/*==================================
+    NUMBER BADGE (OPTIONAL)
+==================================*/
+
+.rule-number{
+    position:absolute;
+
+    top:20px;
+    right:20px;
+
+    width:42px;
+    height:42px;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:rgba(34,255,102,.12);
+
+    border:1px solid rgba(34,255,102,.25);
+
+    color:var(--primary);
+
+    font-weight:700;
+}
+
+/*==================================
+    RESPONSIVE
+==================================*/
+
+@media(max-width:768px){
+
+    .rules-hero{
+        padding:110px 25px 70px;
+    }
+
+    .rules-content h1{
+        font-size:48px;
+    }
+
+    .rules-content p{
+        font-size:17px;
+    }
+
+    .rules-grid{
+        grid-template-columns:1fr;
+    }
+
+    .rule-card{
+        padding:35px 28px;
+    }
+
+    .rule-card h3{
+        font-size:24px;
+    }
+
+}
+/*=====================================================
+    STRIVE SMP
+    RULES.CSS
+    PART 2
+    Punishment Section
+======================================================*/
+
+/*==================================
+    PUNISHMENT SECTION
+==================================*/
+
+.punishment{
+    padding:120px 8%;
+}
+
+.punishment-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+    margin-top:60px;
+}
+
+/*==================================
+    PUNISHMENT CARD
+==================================*/
+
+.punishment-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    text-align:center;
+
+    padding:40px 35px;
+
+    border-radius:22px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    transition:.35s ease;
+
+}
+
+/*==================================
+    TOP BORDER
+==================================*/
+
+.punishment-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:4px;
+
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+}
+
+/*==================================
+    HOVER
+==================================*/
+
+.punishment-card:hover{
+
+    transform:
+        translateY(-10px);
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.40),
+        0 0 18px rgba(34,255,102,.18);
+
+}
+
+/*==================================
+    ICON
+==================================*/
+
+.punishment-card i{
+
+    font-size:52px;
+
+    color:var(--primary);
+
+    margin-bottom:20px;
+
+    text-shadow:
+        0 0 18px rgba(34,255,102,.30);
+
+}
+
+/*==================================
+    TITLE
+==================================*/
+
+.punishment-card h3{
+
+    font-size:28px;
+
+    margin-bottom:18px;
+
+    color:#fff;
+
+}
+
+/*==================================
+    DESCRIPTION
+==================================*/
+
+.punishment-card p{
+
+    color:#d6d6d6;
+
+    line-height:1.8;
+
+}
+
+/*==================================
+    PUNISHMENT LEVEL BADGE
+==================================*/
+
+.punishment-level{
+
+    display:inline-block;
+
+    margin-top:20px;
+
+    padding:8px 18px;
+
+    border-radius:30px;
+
+    background:rgba(34,255,102,.10);
+
+    border:1px solid rgba(34,255,102,.25);
+
+    color:var(--primary);
+
+    font-size:14px;
+
+    font-weight:700;
+
+    letter-spacing:.5px;
+
+}
+
+/*==================================
+    WARNING CARD
+==================================*/
+
+.warning{
+
+    border-top:4px solid #FFD54F;
+
+}
+
+.warning .punishment-level{
+
+    color:#FFD54F;
+
+    border-color:rgba(255,213,79,.35);
+
+    background:rgba(255,213,79,.08);
+
+}
+
+/*==================================
+    TEMP BAN CARD
+==================================*/
+
+.temp-ban{
+
+    border-top:4px solid #FF9800;
+
+}
+
+.temp-ban .punishment-level{
+
+    color:#FF9800;
+
+    border-color:rgba(255,152,0,.35);
+
+    background:rgba(255,152,0,.08);
+
+}
+
+/*==================================
+    PERMANENT BAN CARD
+==================================*/
+
+.perm-ban{
+
+    border-top:4px solid #FF3D57;
+
+}
+
+.perm-ban .punishment-level{
+
+    color:#FF3D57;
+
+    border-color:rgba(255,61,87,.35);
+
+    background:rgba(255,61,87,.08);
+
+}
+
+/*==================================
+    RESPONSIVE
+==================================*/
+
+@media(max-width:900px){
+
+    .punishment-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .punishment{
+
+        padding:90px 25px;
+
+    }
+
+    .punishment-card{
+
+        padding:35px 25px;
+
+    }
+
+    .punishment-card h3{
+
+        font-size:24px;
+
+    }
+
+}
+
+@media(max-width:480px){
+
+    .punishment-level{
+
+        width:100%;
+
+    }
+
+}

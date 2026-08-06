@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Staff | Strive SMP Admin</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- ==========================
+        SIDEBAR
+========================== -->
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <h2>STRIVE <span>SMP</span></h2>
+
+    </div>
+
+    <ul>
+
+        <li>
+
+            <a href="dashboard.html">
+
+                <i class="fa-solid fa-house"></i>
+
+                Dashboard
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="players.html">
+
+                <i class="fa-solid fa-users"></i>
+
+                Players
+
+            </a>
+
+        </li>
+
+        <li class="active">
+
+            <a href="staff.html">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                Staff
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="announcements.html">
+
+                <i class="fa-solid fa-bullhorn"></i>
+
+                Announcements
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="store.html">
+
+                <i class="fa-solid fa-store"></i>
+
+                Store
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="vote.html">
+
+                <i class="fa-solid fa-check-to-slot"></i>
+
+                Vote Sites
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="messages.html">
+
+                <i class="fa-solid fa-envelope"></i>
+
+                Messages
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="settings.html">
+
+                <i class="fa-solid fa-gear"></i>
+
+                Settings
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="login.html">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </a>
+
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- ==========================
+        MAIN CONTENT
+========================== -->
+
+<div class="main">
+
+    <div class="topbar">
+
+        <h1>
+
+            🛡 Staff Management
+
+        </h1>
+
+        <div class="admin-user">
+
+            <i class="fa-solid fa-user"></i>
+
+            Admin
+
+        </div>
+
+    </div>
+
+    <!-- Search -->
+
+    <div class="page-actions">
+
+        <input
+            type="text"
+            id="search"
+            placeholder="Search staff...">
+
+        <button onclick="showAddStaffForm()">
+
+            <i class="fa-solid fa-user-plus"></i>
+
+            Add Staff
+
+        </button>
+
+    </div>
+
+    <!-- Table -->
+
+    <table id="staffTable">
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Username</th>
+
+                <th>Role</th>
+
+                <th>Created</th>
+
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<!-- ==========================
+        STAFF MODAL
+========================== -->
+
+<div id="staffModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2 id="staffModalTitle">
+
+                Add Staff
+
+            </h2>
+
+            <span class="close" onclick="closeStaffModal()">
+
+                &times;
+
+            </span>
+
+        </div>
+
+        <form id="staffForm">
+
+            <input
+                type="hidden"
+                id="staffId">
+
+            <input
+                type="text"
+                id="staffUsername"
+                placeholder="Username"
+                required>
+
+            <input
+                type="password"
+                id="staffPassword"
+                placeholder="Password">
+
+            <select id="staffRole">
+
+                <option value="Owner">Owner</option>
+
+                <option value="Admin">Admin</option>
+
+                <option value="Developer">Developer</option>
+
+                <option value="Manager">Manager</option>
+
+                <option value="Moderator">Moderator</option>
+
+                <option value="Helper">Helper</option>
+
+            </select>
+
+            <button type="submit">
+
+                <i class="fa-solid fa-floppy-disk"></i>
+
+                Save Staff
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="js/staff.js"></script>
+
+</body>
+
+</html>

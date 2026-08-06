@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | Strive SMP Admin</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- ==========================
+        SIDEBAR
+========================== -->
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <h2>
+
+            STRIVE <span>SMP</span>
+
+        </h2>
+
+    </div>
+
+    <ul>
+
+        <li>
+
+            <a href="dashboard.html">
+
+                <i class="fa-solid fa-house"></i>
+
+                Dashboard
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="players.html">
+
+                <i class="fa-solid fa-users"></i>
+
+                Players
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="staff.html">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                Staff
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="announcements.html">
+
+                <i class="fa-solid fa-bullhorn"></i>
+
+                Announcements
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="store.html">
+
+                <i class="fa-solid fa-store"></i>
+
+                Store
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="vote.html">
+
+                <i class="fa-solid fa-check-to-slot"></i>
+
+                Vote Sites
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="messages.html">
+
+                <i class="fa-solid fa-envelope"></i>
+
+                Messages
+
+            </a>
+
+        </li>
+
+        <li class="active">
+
+            <a href="settings.html">
+
+                <i class="fa-solid fa-gear"></i>
+
+                Settings
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="login.html">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </a>
+
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- ==========================
+        MAIN
+========================== -->
+
+<div class="main">
+
+    <div class="topbar">
+
+        <h1>
+
+            ⚙ Server Settings
+
+        </h1>
+
+        <div class="admin-user">
+
+            <i class="fa-solid fa-user"></i>
+
+            Admin
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>
+
+            General Settings
+
+        </h2>
+
+        <br>
+
+        <label>
+
+            Server Name
+
+        </label>
+
+        <input
+            type="text"
+            id="server_name">
+
+        <label>
+
+            Minecraft Server IP
+
+        </label>
+
+        <input
+            type="text"
+            id="server_ip">
+
+        <label>
+
+            Discord Invite Link
+
+        </label>
+
+        <input
+            type="text"
+            id="discord_link">
+
+        <label>
+
+            YouTube Channel
+
+        </label>
+
+        <input
+            type="text"
+            id="youtube_link">
+
+        <label>
+
+            Logo URL
+
+        </label>
+
+        <input
+            type="text"
+            id="logo">
+
+        <img
+
+            id="logoPreview"
+
+            style="
+                display:none;
+                width:140px;
+                margin-top:20px;
+                border-radius:12px;
+                background:#20273a;
+                padding:12px;
+            ">
+
+        <br><br>
+
+        <button onclick="saveSettings()">
+
+            <i class="fa-solid fa-floppy-disk"></i>
+
+            Save Settings
+
+        </button>
+
+    </div>
+    <!-- ==========================
+            LOGO PREVIEW SCRIPT
+    ========================== -->
+
+    <script>
+
+        const logoInput = document.getElementById("logo");
+
+        const logoPreview = document.getElementById("logoPreview");
+
+        logoInput.addEventListener("input", function () {
+
+            if (this.value.trim() !== "") {
+
+                logoPreview.src = this.value;
+
+                logoPreview.style.display = "block";
+
+            }
+
+            else {
+
+                logoPreview.src = "";
+
+                logoPreview.style.display = "none";
+
+            }
+
+        });
+
+    </script>
+
+    <!-- ==========================
+            SETTINGS JAVASCRIPT
+    ========================== -->
+
+    <script src="js/settings.js"></script>
+
+</div>
+
+</body>
+
+</html>

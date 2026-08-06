@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Announcements | Strive SMP Admin</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- ==========================
+        SIDEBAR
+========================== -->
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <h2>
+
+            STRIVE <span>SMP</span>
+
+        </h2>
+
+    </div>
+
+    <ul>
+
+        <li>
+
+            <a href="dashboard.html">
+
+                <i class="fa-solid fa-house"></i>
+
+                Dashboard
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="players.html">
+
+                <i class="fa-solid fa-users"></i>
+
+                Players
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="staff.html">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                Staff
+
+            </a>
+
+        </li>
+
+        <li class="active">
+
+            <a href="announcements.html">
+
+                <i class="fa-solid fa-bullhorn"></i>
+
+                Announcements
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="store.html">
+
+                <i class="fa-solid fa-store"></i>
+
+                Store
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="vote.html">
+
+                <i class="fa-solid fa-check-to-slot"></i>
+
+                Vote Sites
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="messages.html">
+
+                <i class="fa-solid fa-envelope"></i>
+
+                Messages
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="settings.html">
+
+                <i class="fa-solid fa-gear"></i>
+
+                Settings
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="login.html">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </a>
+
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- ==========================
+        MAIN CONTENT
+========================== -->
+
+<div class="main">
+
+    <div class="topbar">
+
+        <h1>
+
+            📰 Announcements
+
+        </h1>
+
+        <div class="admin-user">
+
+            <i class="fa-solid fa-user"></i>
+
+            Admin
+
+        </div>
+
+    </div>
+
+    <!-- Statistics -->
+
+    <div class="cards">
+
+        <div class="card">
+
+            <i class="fa-solid fa-newspaper"></i>
+
+            <h2 id="totalAnnouncements">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Total Announcements
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-eye"></i>
+
+            <h2 id="publishedAnnouncements">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Published
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-file"></i>
+
+            <h2 id="draftAnnouncements">
+
+                0
+
+            </h2>
+
+            <p>
+
+                Drafts
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="page-actions">
+
+        <input
+            type="text"
+            id="search"
+            placeholder="Search announcements...">
+
+        <button onclick="showAddForm()">
+
+            <i class="fa-solid fa-plus"></i>
+
+            Add Announcement
+
+        </button>
+
+    </div>
+    <!-- ==========================
+            ANNOUNCEMENTS TABLE
+    ========================== -->
+
+    <table id="announcementsTable">
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Banner</th>
+
+                <th>Title</th>
+
+                <th>Category</th>
+
+                <th>Status</th>
+
+                <th>📌</th>
+
+                <th>⭐</th>
+
+                <th>Order</th>
+
+                <th>Created</th>
+
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        </tbody>
+
+    </table>
+
+    <!-- ==========================
+            ADD / EDIT MODAL
+    ========================== -->
+
+    <div class="modal" id="announcementModal">
+
+        <div class="modal-content message-modal">
+
+            <div class="modal-header">
+
+                <h2 id="modalTitle">
+
+                    Add Announcement
+
+                </h2>
+
+                <span
+                    class="close"
+                    onclick="closeModal()">
+
+                    &times;
+
+                </span>
+
+            </div>
+
+            <div class="modal-body">
+
+                <input
+                    type="hidden"
+                    id="announcementId">
+
+                <label>
+
+                    Title
+
+                </label>
+
+                <input
+                    type="text"
+                    id="title">
+
+                <label>
+
+                    Short Description
+
+                </label>
+
+                <textarea
+                    id="shortDescription"
+                    rows="3"></textarea>
+
+                <label>
+
+                    Full Content
+
+                </label>
+
+                <textarea
+                    id="content"
+                    rows="8"></textarea>
+
+                <label>
+
+                    Banner Image URL
+
+                </label>
+
+                <input
+                    type="text"
+                    id="image">
+
+                <img
+                    id="imagePreview"
+                    style="
+                        display:none;
+                        width:100%;
+                        margin-top:15px;
+                        border-radius:12px;
+                        max-height:220px;
+                        object-fit:cover;
+                    ">
+
+                <br><br>
+                <label>
+
+                    Category
+
+                </label>
+
+                <select id="category">
+
+                    <option value="News">
+
+                        News
+
+                    </option>
+
+                    <option value="Update">
+
+                        Update
+
+                    </option>
+
+                    <option value="Event">
+
+                        Event
+
+                    </option>
+
+                    <option value="Maintenance">
+
+                        Maintenance
+
+                    </option>
+
+                </select>
+
+                <label>
+
+                    Status
+
+                </label>
+
+                <select id="status">
+
+                    <option value="Published">
+
+                        Published
+
+                    </option>
+
+                    <option value="Draft">
+
+                        Draft
+
+                    </option>
+
+                </select>
+
+                <label>
+
+                    Display Order
+
+                </label>
+
+                <input
+                    type="number"
+                    id="displayOrder"
+                    value="0">
+
+                <br>
+
+                <label
+                    style="
+                        display:flex;
+                        align-items:center;
+                        gap:10px;
+                        margin:15px 0;
+                    ">
+
+                    <input
+                        type="checkbox"
+                        id="pinned"
+                        style="width:auto;">
+
+                    📌 Pin Announcement
+
+                </label>
+
+                <label
+                    style="
+                        display:flex;
+                        align-items:center;
+                        gap:10px;
+                        margin:15px 0;
+                    ">
+
+                    <input
+                        type="checkbox"
+                        id="featured"
+                        style="width:auto;">
+
+                    ⭐ Featured Announcement
+
+                </label>
+
+            </div>
+
+            <div
+                class="modal-footer"
+                style="
+                    display:flex;
+                    justify-content:flex-end;
+                    gap:15px;
+                    margin-top:25px;
+                ">
+
+                <button
+                    type="button"
+                    onclick="closeModal()">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    type="button"
+                    onclick="saveAnnouncement()">
+
+                    💾 Save Announcement
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+    <!-- ==========================
+            IMAGE PREVIEW SCRIPT
+    ========================== -->
+
+    <script>
+
+        const imageInput = document.getElementById("image");
+
+        const preview = document.getElementById("imagePreview");
+
+        imageInput.addEventListener("input", function () {
+
+            if (this.value.trim() !== "") {
+
+                preview.src = this.value;
+
+                preview.style.display = "block";
+
+            }
+
+            else {
+
+                preview.style.display = "none";
+
+                preview.src = "";
+
+            }
+
+        });
+
+    </script>
+
+    <script src="js/announcements.js"></script>
+
+</div>
+
+</body>
+
+</html> 
