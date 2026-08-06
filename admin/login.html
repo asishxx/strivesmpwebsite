@@ -1,63 +1,108 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="en">
 
 <head>
 
-<title>
-Strive SMP Admin Login
-</title>
+    <meta charset="UTF-8">
 
-<link rel="stylesheet" href="admin.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Strive SMP Admin Login</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
 </head>
 
-
 <body>
 
+<div class="background"></div>
 
-<div class="login-box">
+<div class="login-card">
 
+    <div class="logo">
 
-<h1>
-🛡 Strive SMP
-</h1>
+        <h1>STRIVE <span>SMP</span></h1>
 
+        <p>Admin Control Panel</p>
 
-<h2>
-Admin Login
-</h2>
+    </div>
 
+    <div class="input-group">
 
+        <label>Username</label>
 
-<input 
-type="text"
-id="username"
-placeholder="Username"
->
+        <div class="input-box">
 
+            <i class="fa-solid fa-user"></i>
 
-<input 
-type="password"
-id="password"
-placeholder="Password"
->
+            <input
+                id="username"
+                type="text"
+                placeholder="Enter username">
 
+        </div>
 
-<button onclick="login()">
-Login
-</button>
+    </div>
 
+    <div class="input-group">
 
-<p id="error"></p>
+        <label>Password</label>
 
+        <div class="input-box">
+
+            <i class="fa-solid fa-lock"></i>
+
+            <input
+                id="password"
+                type="password"
+                placeholder="Enter password">
+
+            <i
+                class="fa-solid fa-eye eye"
+                onclick="togglePassword()"></i>
+
+        </div>
+
+    </div>
+
+    <div id="error" class="error"></div>
+
+    <button onclick="login()">
+
+        <i class="fa-solid fa-right-to-bracket"></i>
+
+        Login
+
+    </button>
 
 </div>
 
-
-
 <script src="js/login.js"></script>
 
+<script>
+
+function togglePassword(){
+
+    const pass=document.getElementById("password");
+
+    if(pass.type==="password"){
+
+        pass.type="text";
+
+    }
+
+    else{
+
+        pass.type="password";
+
+    }
+
+}
+
+</script>
 
 </body>
 

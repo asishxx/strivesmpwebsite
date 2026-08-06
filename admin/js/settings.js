@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:3000/api/settings";
+const API_URL = "https://strivesmpwebsite-production.up.railway.app/api/settings";
 
 const token = localStorage.getItem("token");
 

@@ -3,7 +3,7 @@ async function loadStaff() {
     try {
 
         const response = await fetch(
-            "http://localhost:3000/api/staff/public"
+            "https://strivesmpwebsite-production.up.railway.app/api/staff/public"
         );
 
         if (!response.ok) {

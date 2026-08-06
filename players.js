@@ -5,7 +5,7 @@ async function loadPlayers() {
     try {
 
         const response = await fetch(
-            "http://localhost:3000/api/players/public"
+            "https://strivesmpwebsite-production.up.railway.app/api/players/public"
         );
 
         const players = await response.json();

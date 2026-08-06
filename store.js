@@ -2,7 +2,7 @@
                     LOAD STORE ITEMS
 =========================================================*/
 
-const STORE_API = "http://localhost:3000/api/store/public";
+const STORE_API = "https://strivesmpwebsite-production.up.railway.app/api/store/public";
 
 async function loadStore() {
 

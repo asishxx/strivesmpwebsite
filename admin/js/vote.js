@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:3000/api/vote";
+const API_URL = "https://strivesmpwebsite-production.up.railway.app/api/vote";
 
 const token = localStorage.getItem("token");
 

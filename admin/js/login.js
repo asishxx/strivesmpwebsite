@@ -8,7 +8,7 @@ async function login() {
 
     try {
 
-        const response = await fetch("http://localhost:3000/api/staff/login", {
+        const response = await fetch("https://strivesmpwebsite-production.up.railway.app/api/staff/login", {
 
             method: "POST",
 

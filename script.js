@@ -462,7 +462,7 @@ async function loadWebsiteSettings() {
     try {
 
         const response = await fetch(
-            "http://localhost:3000/api/settings"
+            "https://strivesmpwebsite-production.up.railway.app/api/settings"
         );
 
         if (!response.ok) {

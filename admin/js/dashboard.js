@@ -1,126 +1,113 @@
-const express = require("express");
-const router = express.Router();
+const API = "https://strivesmpwebsite-production.up.railway.app/api/dashboard";
 
-const auth = require("../middleware/auth");
-const pool = require("../database");
+const token = localStorage.getItem("token");
 
-//
-// ===================================
-// GET DASHBOARD STATISTICS
-// ===================================
-//
+// ==========================================
+// CHECK LOGIN
+// ==========================================
 
-router.get("/", auth, async (req, res) => {
+if (!token) {
+
+    alert("Please login first.");
+
+    window.location.href = "login.html";
+
+}
+
+// ==========================================
+// LOAD DASHBOARD
+// ==========================================
+
+async function loadDashboard() {
 
     try {
 
-        const [
+        const response = await fetch(API, {
 
-            players,
+            headers: {
 
-            kills,
+                Authorization: `Bearer ${token}`
 
-            deaths,
-
-            playtime,
-
-            staff,
-
-            announcements,
-
-            products,
-
-            voteSites,
-
-            messages
-
-        ] = await Promise.all([
-
-            pool.query(`
-                SELECT COUNT(*)::int AS total
-                FROM players
-            `),
-
-            pool.query(`
-                SELECT COALESCE(SUM(kills),0)::int AS total
-                FROM players
-            `),
-
-            pool.query(`
-                SELECT COALESCE(SUM(deaths),0)::int AS total
-                FROM players
-            `),
-
-            pool.query(`
-                SELECT COALESCE(SUM(playtime),0)::int AS total
-                FROM players
-            `),
-
-            pool.query(`
-                SELECT COUNT(*)::int AS total
-                FROM staff
-            `),
-
-            pool.query(`
-                SELECT COUNT(*)::int AS total
-                FROM announcements
-            `),
-
-            pool.query(`
-                SELECT COUNT(*)::int AS total
-                FROM products
-            `),
-
-            pool.query(`
-                SELECT COUNT(*)::int AS total
-                FROM vote_sites
-            `),
-
-            pool.query(`
-                SELECT COUNT(*)::int AS total
-                FROM messages
-            `)
-
-        ]);
-
-        res.status(200).json({
-
-            totalPlayers: players.rows[0].total,
-
-            totalKills: kills.rows[0].total,
-
-            totalDeaths: deaths.rows[0].total,
-
-            totalPlaytime: playtime.rows[0].total,
-
-            totalStaff: staff.rows[0].total,
-
-            totalAnnouncements: announcements.rows[0].total,
-
-            totalProducts: products.rows[0].total,
-
-            totalVoteSites: voteSites.rows[0].total,
-
-            totalMessages: messages.rows[0].total
+            }
 
         });
+
+        // Unauthorized
+        if (response.status === 401 || response.status === 403) {
+
+            localStorage.removeItem("token");
+
+            alert("Session expired. Please login again.");
+
+            window.location.href = "login.html";
+
+            return;
+
+        }
+
+        if (!response.ok) {
+
+            throw new Error("Unable to load dashboard.");
+
+        }
+
+        const data = await response.json();
+
+        document.getElementById("totalPlayers").textContent =
+            data.totalPlayers ?? 0;
+
+        document.getElementById("totalKills").textContent =
+            data.totalKills ?? 0;
+
+        document.getElementById("totalDeaths").textContent =
+            data.totalDeaths ?? 0;
+
+        document.getElementById("totalPlaytime").textContent =
+            data.totalPlaytime ?? 0;
+
+        document.getElementById("totalStaff").textContent =
+            data.totalStaff ?? 0;
+
+        document.getElementById("totalAnnouncements").textContent =
+            data.totalAnnouncements ?? 0;
+
+        document.getElementById("totalProducts").textContent =
+            data.totalProducts ?? 0;
+
+        document.getElementById("totalVoteSites").textContent =
+            data.totalVoteSites ?? 0;
+
+        document.getElementById("totalMessages").textContent =
+            data.totalMessages ?? 0;
 
     }
 
     catch (err) {
 
-        console.error("Dashboard Error:", err);
+        console.error(err);
 
-        res.status(500).json({
-
-            success: false,
-
-            message: "Server Error"
-
-        });
+        alert("Failed to load dashboard.");
 
     }
 
-});
+}
 
-module.exports = router;
+// ==========================================
+// LOGOUT
+// ==========================================
+
+function logout() {
+
+    if (!confirm("Logout from admin panel?")) return;
+
+    localStorage.removeItem("token");
+
+    window.location.href = "login.html";
+
+}
+
+// ==========================================
+// PAGE LOAD
+// ==========================================
+
+document.addEventListener("DOMContentLoaded", loadDashboard);

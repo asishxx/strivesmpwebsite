@@ -1,4 +1,4 @@
-const API = "http://localhost:3000/api/vote/public";
+const API = "https://strivesmpwebsite-production.up.railway.app/api/vote/public";
 
 async function loadVoteSites() {
 

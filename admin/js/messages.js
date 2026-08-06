@@ -1,4 +1,4 @@
-const API = "http://localhost:3000/api/messages";
+const API = "https://strivesmpwebsite-production.up.railway.app/api/messages";
 
 const token = localStorage.getItem("token");
 

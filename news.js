@@ -7,7 +7,7 @@ async function loadNews() {
     try {
 
         const response = await fetch(
-            "http://localhost:3000/api/announcements/public"
+            "https://strivesmpwebsite-production.up.railway.app/api/announcements/public"
         );
 
         if (!response.ok) {
