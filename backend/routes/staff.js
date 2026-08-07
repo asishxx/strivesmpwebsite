@@ -262,9 +262,6 @@ router.post("/", auth, async (req, res) => {
         }
 
         const hashedPassword = await bcrypt.hash(password, 10);
-        console.log("Rows updated:", result.rowCount);
-        console.log(result.rows[0]);
-
         const result = await pool.query(
         `
         INSERT INTO staff
@@ -290,6 +287,8 @@ router.post("/", auth, async (req, res) => {
         display_order
         ]
     );
+    console.log("Rows updated:", result.rowCount);
+    console.log(result.rows[0]);
 
         res.status(201).json(result.rows[0]);
 
