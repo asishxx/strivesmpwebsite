@@ -30,11 +30,14 @@ async function login() {
 
         if (response.ok && data.success) {
 
-            localStorage.setItem("token", data.token);
+    localStorage.setItem("token", data.token);
 
-            window.location.href = "dashboard.html";
+    // Save logged in user
+    localStorage.setItem("staff", JSON.stringify(data.staff));
 
-        } else {
+    window.location.href = "dashboard.html";
+
+} else {
 
             error.textContent = data.message || "Invalid Login";
 

@@ -166,8 +166,7 @@
         <div class="admin-user">
 
             <i class="fa-solid fa-user"></i>
-
-            Admin
+            <span id="adminRole">Admin</span>
 
         </div>
 
@@ -296,6 +295,13 @@
     <script src="js/settings.js"></script>
 
 </div>
+<script>
+const staff = JSON.parse(localStorage.getItem("staff"));
+
+if (staff) {
+    document.getElementById("adminRole").textContent = staff.role;
+}
+</script>
 
 </body>
 

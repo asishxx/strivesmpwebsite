@@ -163,6 +163,7 @@
 
 <i class="fa-solid fa-user"></i>
 
+<span id="adminRole">Admin</span>
 Administrator
 
 </div>
@@ -386,6 +387,13 @@ placeholder="Search by name, email or subject...">
 
 </div>
 <script src="js/messages.js"></script>
+<script>
+const staff = JSON.parse(localStorage.getItem("staff"));
+
+if (staff) {
+    document.getElementById("adminRole").textContent = staff.role;
+}
+</script>
 
 </body>
 

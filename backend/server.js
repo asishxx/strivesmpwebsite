@@ -17,7 +17,7 @@ app.use(helmet());
 
 app.use(cors({
     origin: [
-        "https://boisterous-pie-2dc8b0.netlify.app",
+        "https://strivesmp.netlify.app",
         "http://127.0.0.1:5500",
         "http://localhost:5500"
     ],

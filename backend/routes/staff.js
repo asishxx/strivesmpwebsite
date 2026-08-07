@@ -262,6 +262,8 @@ router.post("/", auth, async (req, res) => {
         }
 
         const hashedPassword = await bcrypt.hash(password, 10);
+        console.log("Rows updated:", result.rowCount);
+        console.log(result.rows[0]);
 
         const result = await pool.query(
         `
@@ -304,44 +306,87 @@ router.post("/", auth, async (req, res) => {
 });
 
 //
-// UPDATE STAFF ROLE
+// UPDATE STAFF
 //
 router.put("/:id", auth, async (req, res) => {
 
     try {
 
         const {
-        username,
-        role,
-        avatar,
-        description,
-        discord,
-        display_order
-    } = req.body;
+            username,
+            password,
+            role,
+            avatar,
+            description,
+            discord,
+            display_order
+        } = req.body;
+        console.log("===== UPDATE STAFF =====");
+        console.log("ID:", req.params.id);
+        console.log("Username:", username);
+        console.log("Password received:", password);
 
-        const result = await pool.query(
-    `
-    UPDATE staff
-    SET
-        username = $1,
-        role = $2,
-        avatar = $3,
-        description = $4,
-        discord = $5,
-        display_order = $6
-    WHERE id = $7
-    RETURNING *
-    `,
-    [
-        username,
-        role,
-        avatar,
-        description,
-        discord,
-        display_order,
-        req.params.id
-    ]
-);
+        let result;
+
+        // If a new password is provided
+        if (password && password.trim() !== "") {
+
+            const hashedPassword = await bcrypt.hash(password, 10);
+
+            result = await pool.query(
+                `
+                UPDATE staff
+                SET
+                    username = $1,
+                    password = $2,
+                    role = $3,
+                    avatar = $4,
+                    description = $5,
+                    discord = $6,
+                    display_order = $7
+                WHERE id = $8
+                RETURNING *;
+                `,
+                [
+                    username,
+                    hashedPassword,
+                    role,
+                    avatar,
+                    description,
+                    discord,
+                    display_order,
+                    req.params.id
+                ]
+            );
+
+        } else {
+
+            // Keep existing password if left blank
+            result = await pool.query(
+                `
+                UPDATE staff
+                SET
+                    username = $1,
+                    role = $2,
+                    avatar = $3,
+                    description = $4,
+                    discord = $5,
+                    display_order = $6
+                WHERE id = $7
+                RETURNING *;
+                `,
+                [
+                    username,
+                    role,
+                    avatar,
+                    description,
+                    discord,
+                    display_order,
+                    req.params.id
+                ]
+            );
+
+        }
 
         if (result.rows.length === 0) {
             return res.status(404).json({

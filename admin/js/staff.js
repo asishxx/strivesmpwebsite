@@ -233,33 +233,26 @@ form.addEventListener(
 
         const id = document.getElementById("staffId").value;
 
-        const body = {
+const body = {
 
-            username:
+    username:
+        document.getElementById("staffUsername").value,
 
-                document.getElementById("staffUsername").value,
+    password:
+        document.getElementById("staffPassword").value,
 
-            role:
+    role:
+        document.getElementById("staffRole").value,
 
-                document.getElementById("staffRole").value,
+    avatar: "",
 
-            avatar: "",
+    description: "",
 
-            description: "",
+    discord: "",
 
-            discord: "",
+    display_order: 0
 
-            display_order: 0
-
-        };
-
-        if(!id){
-
-            body.password =
-
-                document.getElementById("staffPassword").value;
-
-        }
+};
 
         try{
 
