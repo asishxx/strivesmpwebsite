@@ -31,6 +31,7 @@ async function login() {
         if (response.ok && data.success) {
 
     localStorage.setItem("token", data.token);
+    localStorage.setItem("staff", JSON.stringify(data.staff));
 
     // Save logged in user
     localStorage.setItem("staff", JSON.stringify(data.staff));
