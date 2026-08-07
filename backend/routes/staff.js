@@ -4,67 +4,114 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const pool = require("../database");
 const auth = require("../middleware/auth");
+const rateLimit = require("express-rate-limit");
+const { body, validationResult } = require("express-validator");
+
+const loginLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 5,
+    standardHeaders: true,
+    legacyHeaders: false,
+    handler: (req, res) => {
+        console.log("Rate limit triggered");
+        res.status(429).json({
+            success: false,
+            message: "Too many login attempts. Try again in 15 minutes."
+        });
+    }
+});
 
 //
 // LOGIN
 //
-router.post("/login", async (req, res) => {
-    try {
-        const { username, password } = req.body;
+router.post(
+    "/login",
+    loginLimiter,
+    [
+        body("username")
+            .trim()
+            .notEmpty()
+            .withMessage("Username is required"),
 
-        const result = await pool.query(
-            "SELECT * FROM staff WHERE username = $1",
-            [username]
-        );
+        body("password")
+            .notEmpty()
+            .withMessage("Password is required")
+    ],
 
-        if (result.rows.length === 0) {
-            return res.status(404).json({
-                message: "Staff not found."
+    async (req, res) => {
+        console.log("Login request reached");
+
+        const errors = validationResult(req);
+
+        if (!errors.isEmpty()) {
+            return res.status(400).json({
+                success: false,
+                errors: errors.array()
             });
         }
 
-        const user = result.rows[0];
+        try {
 
-        const validPassword = await bcrypt.compare(
-            password,
-            user.password
-        );
+            const { username, password } = req.body;
 
-        if (!validPassword) {
-            return res.status(401).json({
-                message: "Invalid password."
+            const result = await pool.query(
+                "SELECT * FROM staff WHERE username = $1",
+                [username]
+            );
+
+            if (result.rows.length === 0) {
+                return res.status(404).json({
+                    message: "Staff not found."
+                });
+            }
+
+            const user = result.rows[0];
+
+            const validPassword = await bcrypt.compare(
+                password,
+                user.password
+            );
+
+            if (!validPassword) {
+                return res.status(401).json({
+                    message: "Invalid password."
+                });
+            }
+
+            const token = jwt.sign(
+                {
+                    id: user.id,
+                    username: user.username,
+                    role: user.role
+                },
+                process.env.JWT_SECRET,
+                {
+                    expiresIn: "7d"
+                }
+            );
+
+            res.json({
+                success: true,
+                token,
+                staff: {
+                    id: user.id,
+                    username: user.username,
+                    role: user.role
+                }
             });
+
+        } catch (err) {
+
+            console.error(err);
+
+            res.status(500).json({
+                message: "Server Error"
+            });
+
         }
 
-        const token = jwt.sign(
-            {
-                id: user.id,
-                username: user.username,
-                role: user.role
-            },
-            process.env.JWT_SECRET,
-            {
-                expiresIn: "7d"
-            }
-        );
-
-        res.json({
-            success: true,
-            token,
-            staff: {
-                id: user.id,
-                username: user.username,
-                role: user.role
-            }
-        });
-
-    } catch (err) {
-        console.error(err);
-        res.status(500).json({
-            message: "Server Error"
-        });
     }
-});
+);
 //
 // PUBLIC STAFF
 //
