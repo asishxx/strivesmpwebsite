@@ -323,10 +323,36 @@ button:hover{
 }
 
 .admin-user{
-    background:#1e2434;
+    display:flex;
+    align-items:center;
+    gap:10px;
+
     padding:12px 20px;
-    border-radius:12px;
+
+    background:linear-gradient(135deg,#222a3d,#1a2030);
+
+    border:1px solid rgba(0,255,136,.15);
+
+    border-radius:14px;
+
+    color:#fff;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+
+    transition:.3s;
 }
+
+.admin-user:hover{
+    background:linear-gradient(135deg,#26314a,#1d2436);
+    border-color:#00ff88;
+    box-shadow:0 10px 25px rgba(0,255,136,.2);
+}
+
+.admin-user i{
+    color:#00ff88;
+    font-size:18px;
+}
+
 
 /* ==========================
    CARDS
