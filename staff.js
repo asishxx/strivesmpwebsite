@@ -110,7 +110,7 @@ function getStaffAvatar(role) {
             return "assets/images/staff/helper.png";
 
         default:
-            return "assets/images/staff/defaultstaff.png";
+            return "assets/images/staff/default.png";
 
     }
 
