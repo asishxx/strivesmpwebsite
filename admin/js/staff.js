@@ -278,11 +278,12 @@ const body = {
 
             );
 
-            if(!response.ok){
-
-                throw new Error();
-
-            }
+            if (!response.ok) {
+    const error = await response.text();
+    console.log("Server Response:", error);
+    alert(error);
+    return;
+}
 
             closeStaffModal();
 
